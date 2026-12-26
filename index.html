@@ -132,6 +132,7 @@ nav a{flex:1;display:grid;justify-items:center;padding:5px 0;font-size:13px;line
 <div class="bk"><h3>معجم العشائر الفلسطينية</h3><p>محمد محمد حسن شُرّاب. الأهلية، عمّان، 2002م، ص 547.</p><p class="mut">أُخذت منه مواطن العائلة: غزة، والمجدل، ويافا، وبئر السبع.</p></div>
 <div class="bk"><h3>أعلام عائلة عكيلة</h3><p>نبذ عائلية عن الحاج صالح خليل حسن محمد عكيلة، والرائد رفيق يوسف محمد عكيلة، والحاج داود عبد القادر خليل عكيلة، والمحامي فتحي يوسف عكيلة، مع صور من أرشيف العائلة.</p><p class="mut">أُخذت منها هذه السير وتأسيس رابطة العائلة.</p></div>
 <div class="bk"><h3>مشروع «هوية»</h3><p>طلب صيادي يافا إلى مأمور مصايد الأسماك، 2 أيلول (سبتمبر) 1945م.</p><p class="mut">أُخذت منه أسماء خمسة صيادين من العائلة.</p></div>
+<div class="bk"><h3>صفحة «عائلة عكيلة» على فيسبوك</h3><p>الصفحة الرسمية للعائلة. <a href="https://www.facebook.com/Family.akkila" style="color:var(--olive)">افتح الصفحة</a></p><p class="mut">أُخذت منها أخبار وفاة عدد من وجهاء العائلة، وابنا الحاج داود: زاهر وباهر.</p></div>
 <div class="bk"><h3>مجلة أضواء</h3><p>«أعلام عائلة عكيلة: اللواء فهمي يوسف محمد عكيلة»، حنان رجب. <a href="https://www.adwwa.com/2020/07/8_9.html" style="color:var(--olive)">رابط المقال</a></p><p class="mut">أُخذت منه سيرة اللواء فهمي.</p></div>
 <div class="bk"><h3>كتاب في تاريخ الحركة الرياضية</h3><p>الجزء الأول: قيادات العمل الرياضي والوطني. لم يظهر عنوان الكتاب ومؤلفه في الصفحات المصوّرة.</p><p class="mut">أُخذت منه رئاسة الحاج داود أول مجلس لنادي العودة، وصورتان.</p></div>
 <div class="bk"><h3>وزارة الصحة الفلسطينية</h3><p>قوائم الشهداء.</p><p class="mut">أُخذت منها أسماء شهداء العائلة وأعمارهم وسنوات ميلادهم.</p></div></div></section>
@@ -249,6 +250,9 @@ const FIG=[{id:'a1',img:'salih-0.jpg',name:'صالح',parent:'h1',st:'dead',year
 {id:'a6',img:'fathi.jpg',name:'فتحي يوسف عكيلة',parent:'',only:1,st:'dead',year:'1938 – 2013',text:'محامٍ من أوائل محامي قطاع غزة، وعُرف بأبي لؤي.',src:BIO,loose:false},
 ...[['a7','الحاج سالم عكيلة','أبو غالب','salim-g.jpg'],['a8','الحاج خضر عكيلة','أبو عرفات','khader.jpg'],['a9','الحاج محمود حامد عكيلة','أبو راسم','mahmoud.jpg'],['a10','الحاج ديب حسين عكيلة','أبو حسين','dib.jpg'],['a11','الحاج مطيع إبراهيم عكيلة','أبو إبراهيم','mutie.jpg'],['a12','الحاج عيسى سلمان عكيلة','أبو فؤاد','issa.jpg']].map(([id,name,k,img])=>({id,name,parent:'',only:1,st:'dead',text:k+'.',img,src:'أنس حسام عكيلة',loose:false})),
 {id:'a3',name:'عبد القادر',parent:'h1',st:'',text:'الحاج أبو خليل، والد الحاج داود عميد العائلة.',src:BIO,loose:false},
+...[['p1','الحاج علي روبين علي عكيلة','2020','أبو تيسير، من وجهاء العائلة ومن الجيل الذي أسس رابطتها، وأسهم في بناء بلدية غزة. توفي في 8 كانون الثاني (يناير) 2020م عن نحو 98 عامًا.'],['p2','الحاج محسن حسين ديب عكيلة','2021','أبو حسين، رئيس مجلس وجهاء العائلة والقائم بأعمال عميدها. توفي في نيسان (أبريل) 2021م.'],['p3','الحاج هاني محمود عكيلة','2021','أبو سمير. توفي في كانون الأول (ديسمبر) 2021م.']].map(([id,name,y,text])=>({id,name,parent:'',only:1,st:'dead',year:y,text,src:'صفحة عائلة عكيلة على فيسبوك',loose:false})),
+...[['q1','زاهر'],['q2','باهر']].map(([id,name])=>({id,name,parent:'a4',st:'',text:'',src:'صفحة عائلة عكيلة على فيسبوك',loose:false})),
+{id:'n5',img:'nazir.jpg',name:'نظير',parent:'a3',st:'dead',text:'الحاج نظير، أخو الحاج داود. توفي في 6 كانون الأول (ديسمبر) 2016م.',src:'أنس حسام عكيلة',loose:false},
 ...[['n1','محمد','h1','الحاج أبو فهمي.'],['n2','وجيه','a1',''],['n3','خضر','a1',''],['n4','حاتم','a1','']].map(([id,name,parent,text])=>({id,name,parent,st:'',text,src:BIO,loose:false})),
 {id:'a4',img:'dawud.jpg',name:'داود',parent:'a3',st:'dead',year:'1922 – 2020',text:'عميد العائلة وصاحب فكرة رابطة آل عكيلة، وعُرف بأبي زاهر.',src:BIO+'، وفيها نسبه: داود عبد القادر خليل حسن محمد عثمان عكيلة',link:'figures',loose:false}];
 const H1={st:'dead',text:'الحاج أبو العبد، كبير عطاري غزة.',src:SRC+'، و'+BIO};
@@ -256,7 +260,7 @@ BOOK.forEach(p=>{if(p.id==='h1')Object.assign(p,H1)});
 const RAB=`
 
 ## رابطة العائلة
-تأسست رابطة آل عكيلة سنة 1963م جمعيةً خيرية فلسطينية مرخّصة. وصاحب فكرتها الحاج داود عبد القادر عكيلة، وكان من أعضاء مجلسها التأسيسي. وشارك في تأسيسها اللواء فهمي يوسف عكيلة، والمحامي فتحي يوسف عكيلة الذي أسهم في كتابة نظامها الأساسي، والحاج صالح خليل عكيلة الذي دخل مجلس إدارتها الأول خلفًا لرجب عبد عكيلة. (أعلام عائلة عكيلة)`;
+تأسست رابطة آل عكيلة سنة 1963م جمعيةً خيرية فلسطينية مرخّصة. وصاحب فكرتها الحاج داود عبد القادر عكيلة، وكان من أعضاء مجلسها التأسيسي. وشارك في تأسيسها اللواء فهمي يوسف عكيلة، والمحامي فتحي يوسف عكيلة الذي أسهم في كتابة نظامها الأساسي، والحاج علي روبين عكيلة، والحاج صالح خليل عكيلة الذي دخل مجلس إدارتها الأول خلفًا لرجب عبد عكيلة. (أعلام عائلة عكيلة)`;
 const ABOUT=`عائلة عكيلة من عائلات فلسطين القديمة. أقدم ذكر لها في المصدرين اللذين بين أيدينا يعود إلى سنة 1080هـ (نحو 1669م)، حين كان لصالح بن عكيلة دار في الرملة. (الطباع، ص 355)
 
 ## أصل الاسم
@@ -274,14 +278,14 @@ const ABOUT=`عائلة عكيلة من عائلات فلسطين القديمة
 ## أعمالهم
 عمل أبناء العائلة في التجارة والصناعة والزراعة وبيع الخضرة، ومنهم من خدم في الشرطة. (الطباع، ص 355) وعمل بعضهم في صيد السمك بيافا. (وثيقة صيادي يافا، 1945م)`+RAB;
 const FISH=' وعمل بعضهم في صيد السمك بيافا. (وثيقة صيادي يافا، 1945م)',WORK='ومنهم من خدم في الشرطة. (الطباع، ص 355)';
-const seed=()=>({v:24,people:[...BOOK,...OURS,...MEM,...FIG],news:[],about:ABOUT,pending:[]});
+const seed=()=>({v:26,people:[...BOOK,...OURS,...MEM,...FIG],news:[],about:ABOUT,pending:[]});
 const KEY='akeela-v1';let D;
 // طبقة الحفظ: محلية في المعاينة، وتُستبدل بقاعدة بيانات مشتركة عند النشر
 const LIVE=location.hostname==='akeela-family.github.io';let B=null,isAdmin=false;
 if(!LIVE)try{D=JSON.parse(localStorage.getItem(KEY))}catch{}
 const migrate=()=>{
 if(!D.v){const old=D.people.filter(p=>!p.s),has=new Set(old.map(p=>p.id));old.forEach(p=>{if(p.parent&&!has.has(p.parent)){p.parent='';p.loose=true}});D={v:2,people:[...BOOK,...old],news:D.news.filter(n=>!n.s),about:D.about?ABOUT+'\n\n'+D.about:ABOUT,pending:D.pending||[]}}
-if(D.v<24){if(!D.about.includes(FISH))D.about=D.about.replace(WORK,WORK+FISH);const h=D.people.find(p=>p.id==='h1');if(h)Object.assign(h,H1);for(const x of FIG){const o=D.people.find(p=>p.id===x.id);if(o){if(x.img)o.img=x.img;if(x.id==='a3')o.text=x.text}else if(h||x.only)D.people.push(x)}D.about=D.about.includes('## رابطة العائلة')?D.about.replace(/## رابطة العائلة\n[^\n]*/,()=>RAB.trim()):D.about+RAB;for(const o of MEM){const x=D.people.find(p=>p.id===o.id);if(!x)D.people.push(o);else if(o.parent&&!x.parent)Object.assign(x,o);else if(o.img&&!x.img){x.img=o.img;x.text=o.text}}if(D.people.some(p=>p.id==='h15'))for(const o of OURS){const x=D.people.find(p=>p.id===o.id);if(x){x.text=o.text;if(x.id==='o1'){x.st='dead';x.img=o.img}}else D.people.push(o)}D.v=24}
+if(D.v<26){if(!D.about.includes(FISH))D.about=D.about.replace(WORK,WORK+FISH);const h=D.people.find(p=>p.id==='h1');if(h)Object.assign(h,H1);for(const x of FIG){const o=D.people.find(p=>p.id===x.id);if(o){if(x.img)o.img=x.img;if(x.id==='a3')o.text=x.text}else if(h||x.only)D.people.push(x)}D.about=D.about.includes('## رابطة العائلة')?D.about.replace(/## رابطة العائلة\n[^\n]*/,()=>RAB.trim()):D.about+RAB;for(const o of MEM){const x=D.people.find(p=>p.id===o.id);if(!x)D.people.push(o);else if(o.parent&&!x.parent)Object.assign(x,o);else if(o.img&&!x.img){x.img=o.img;x.text=o.text}}if(D.people.some(p=>p.id==='h15'))for(const o of OURS){const x=D.people.find(p=>p.id===o.id);if(x){x.text=o.text;if(x.id==='o1'){x.st='dead';x.img=o.img}}else D.people.push(o)}D.v=26}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
