@@ -72,6 +72,14 @@ nav a:not(.d){flex:1;display:grid;justify-items:center;padding:5px 0;font-size:1
 .oc ul ul>li:first-child::after{border-top:0}.oc ul ul>li:last-child::before{border-top:0}
 .oc ul.st{display:block;padding:12px 18px 0 0;margin-inline-start:42px}.oc ul.st::before{left:auto;right:0;height:auto;bottom:24px}
 .oc ul.st>li{padding:0 0 8px;align-items:stretch}.oc ul.st>li::before{left:auto;right:-18px;top:50%;margin-top:-5px;width:18px;height:0;border-top:2px solid var(--k)!important}.oc ul.st>li::after{display:none}
+.oc ul.vt{display:block;align-self:stretch;padding:20px 0 0}.oc ul.vt::before{height:11px}.oc ul.vt::after{content:"";position:absolute;top:9px;right:0;left:50%;border-top:2px solid var(--k)}
+.oc ul.vt>li{display:block;padding:0 18px 7px 0}.oc ul.vt>li::before{left:auto;right:0;top:-10px;bottom:0;width:0;height:auto;border-top:0;border-right:2px solid var(--k)}.oc ul.vt>li:last-child::before{bottom:auto;height:30px}
+.oc ul.vt>li::after,.oc ul.vt>li:first-child::after{left:auto;right:0;top:19px;width:18px;height:0;border-left:0;border-top:2px solid var(--k)}
+.oc .vt ul.vt{padding-top:7px;margin-inline-start:14px}.oc .vt ul.vt::before,.oc .vt ul.vt::after{display:none}
+.oc li.gp{padding-top:14px}.oc li.gp::before,.oc li.gp::after{height:16px!important}.vt .nd img{margin:0}
+.vt .nd{flex-direction:row;gap:8px;max-width:none;min-width:0;min-height:38px;padding:4px 11px}
+@media(min-width:1000px){.wd .box{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px)}.wd #sc{overflow-x:auto}
+#who:not([hidden]){position:fixed;z-index:20;bottom:20px;inset-inline-end:36px;width:360px;max-height:70vh;overflow:auto;margin:0;box-shadow:0 12px 40px #14201a33}}
 .nd{display:flex;flex-direction:column;gap:0;border-radius:14px;border:1.5px solid var(--c);background:#fff;padding:7px 10px;min-width:84px;max-width:124px;min-height:44px;font-size:15px;line-height:1.45;text-align:center}
 .nd img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;margin-bottom:4px}.nd small{font-size:12.5px;color:var(--mid)}.nd small.m{color:var(--red);font-weight:600}
 .nd.pt{background:var(--tint);border-width:2.5px;font-weight:600}.nd small.g{color:var(--c);font-weight:600}.kd.sm{padding:10px 8px}.kd.sm h3{margin-bottom:8px}.kd.sm .nd{padding:6px 4px}.kd.sm .nd img{display:none}
@@ -567,16 +575,33 @@ const nd=(p,top)=>`<button class="nd${top?' top':''}${pth.has(p.id)&&!top?' pt':
 const shut=p=>{const n=kids(p.id).length;return `<button class="nd" data-b="${esc(p.id)}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span>${esc(p.name)}</span>${ST[p.st]?`<small${p.st==='martyr'?' class="m"':''}>${ST[p.st]}</small>`:''}<small class="g">أبناؤه ${n} ▾</small></button>`};
 function node(p,o){const k=kids(p.id),me=p.id===br;o=o||me;if(k.length&&!o&&!pth.has(p.id))return `<li>${shut(p)}</li>`;const st=k.length>1&&k.every(c=>!kids(c.id).length);return `<li>${nd(p,p.id===cur()?.id)}${k.length?`<ul${st?' class="st"':''}>${k.map(c=>node(c,o)).join('')}</ul>`:''}</li>`}
 const bb=p=>`<button class="nd" style="--c:${hue(p.id)}" data-b="${esc(p.id)}"><span>${esc(p.name)}</span><small>${cnt(desc(p.id)+1)}</small></button>`;
+// على اللابتوب: الشجرة بعرض الشاشة، والأبناء أفقيًا ما اتسع المكان ثم رأسيًا
+const wide=()=>innerWidth>=1000;let auto=false;
+function lay(root){const V=(p,o)=>{const k=kids(p.id);o=o||p.id===br;const s=k.length&&!o&&!pth.has(p.id);return {p,s,k:s?[]:k.map(c=>V(c,o))}},T=V(root,false);
+ const w1=n=>Math.max(94,Math.min(134,n.p.name.length*9+34)),w2=n=>n.p.name.length*7.5+26+(ST[n.p.st]?58:0)+(n.p.img?46:0)+(n.s?70:0);
+ const vh=n=>n.vh??=(n.p.img?67:45)+(n.k.length?n.k.reduce((a,c)=>a+vh(c),7):0),vw=n=>n.vw??=Math.max(w2(n),...n.k.map(c=>32+vw(c)));
+ // تقسيم الأبناء على أعمدة متقاربة الطول مع حفظ ترتيبهم
+ const cut=(k,m)=>{let lo=Math.max(...k.map(vh)),hi=k.reduce((a,c)=>a+vh(c),0);const go=x=>{const r=[[]];let s=0;for(const c of k){if(s&&s+vh(c)>x){r.push([]);s=0}r.at(-1).push(c);s+=vh(c)}return r};while(hi-lo>1){const x=(lo+hi)/2;go(x).length<=m?hi=x:lo=x}return go(hi)};
+ const top=n=>n.p.img?96:58,must=n=>n===T||n.p.id==='m1';
+ // لكل اسم خيارات (عرض، ارتفاع): أبناؤه صفًّا أفقيًا، أو أعمدة رأسية. ثم يُختار الأقصر الذي يتسع له عرض الشاشة
+ const O=n=>{const t0=top(n);if(!n.k.length)return [{w:w1(n),h:t0}];const a=[],K=n.k.map(O),hs=new Set(K.flat().map(o=>o.h));
+  for(const h of hs){const k=K.map(o=>o.filter(x=>x.h<=h).sort((a,b)=>a.w-b.w)[0]);if(k.every(Boolean))a.push({w:Math.max(w1(n),k.reduce((s,x)=>s+x.w,0)),h:t0+Math.max(...k.map(x=>x.h)),row:k})}
+  if(!must(n))for(let m=1;m<=n.k.length;m++){const c=cut(n.k,m);a.push({w:Math.max(w1(n),c.reduce((s,x)=>s+Math.max(...x.map(vw))+22,0)),h:t0+(m>1?16:0)+Math.max(...c.map(x=>x.reduce((s,y)=>s+vh(y),20))),col:c})}
+  a.sort((x,y)=>x.w-y.w||x.h-y.h);const r=[];for(const x of a)if(!r.length||x.h<r.at(-1).h-4)r.push(x);return r};
+ const all=O(T),L=(innerWidth-90)/(full?.7:.8),P=all.filter(o=>o.w<=L).sort((a,b)=>a.h-b.h)[0]||all[0];
+ const vt=k=>`<ul class="vt">${k.map(c=>R(c)).join('')}</ul>`;
+ function R(n,o){return `<li${n.p.parent==='m1'?` style="--c:${hue(n.p.id)}"`:''}>${n.s?shut(n.p):nd(n.p,n.p.id===cur()?.id)}${!n.k.length?'':o?.row?`<ul>${n.k.map((c,i)=>R(c,o.row[i])).join('')}</ul>`:o?.col?.length>1?`<ul>${o.col.map(x=>`<li class="gp">${vt(x)}</li>`).join('')}</ul>`:vt(n.k)}</li>`}
+ return R(T,P)}
 function mid(id){const s=$('sc'),n=s&&s.querySelector(`[data-p="${CSS.escape(id)}"]`);if(!n)return;const a=n.getBoundingClientRect(),b=s.getBoundingClientRect();s.scrollLeft+=a.left+a.width/2-b.left-b.width/2}
-function fit(){const s=$('sc'),o=s&&s.firstElementChild;if(!o)return;o.style.zoom=1;zm=Math.min(1,Math.max(innerWidth<700?.85:.66,(s.clientWidth-24)/o.scrollWidth));o.style.zoom=zm;mid(cur()?.id||br)}
-function tree(){if(br&&!by(br))br='';pth=new Set(up(cur()).map(p=>p.id));const T=tops(),six=kids('m1'),oth=T.filter(p=>p.parent!=='m1'),LH=oth.length?`<h3 style="margin-top:30px">فروع أخرى</h3><p class="mut">لم نعرف بعد كيف تتصل بالفروع الستة.</p><div class="oth">${oth.map(bb).join('')}</div>`:'';
- const shown=T.filter(p=>p.parent==='m1'||p.id===(topOf(br)||br));$('brs').hidden=!br||phone();$('brs').innerHTML=`<button data-b="" aria-pressed="${!br}">الفروع كلها</button>`+shown.map(p=>`<button data-b="${esc(p.id)}" style="--c:${hue(p.id)}" aria-pressed="${topOf(br)===p.id}">${esc(p.name.replace(/(?<!بن) عكيلة$/,''))}</button>`).join('');
+function fit(){const s=$('sc'),o=s&&s.firstElementChild;if(!o||!s.clientWidth)return;o.style.zoom=1;zm=Math.min(1,Math.max(innerWidth<700?.85:wide()?.55:.66,(s.clientWidth-26)/o.scrollWidth));o.style.zoom=zm;mid(cur()?.id||br)}
+function tree(){if(br&&!by(br))br='';if(auto&&(!full||br!=='m0'))auto=false;if(auto&&!wide()){br='';full=auto=false}if(!br&&wide()&&by('m0')){br='m0';foc='';full=auto=true}pth=new Set(up(cur()).map(p=>p.id));const T=tops(),six=kids('m1'),oth=T.filter(p=>p.parent!=='m1'),LH=oth.length?`<h3 style="margin-top:30px">فروع أخرى</h3><p class="mut">لم نعرف بعد كيف تتصل بالفروع الستة.</p><div class="oth">${oth.map(bb).join('')}</div>`:'';
+ const shown=T.filter(p=>p.parent==='m1'||p.id===(topOf(br)||br));$('tr').classList.toggle('wd',wide());$('brs').hidden=!br||phone();$('brs').innerHTML=`<button data-b="" aria-pressed="${!br||br==='m0'}">الفروع كلها</button>`+shown.map(p=>`<button data-b="${esc(p.id)}" style="--c:${hue(p.id)}" aria-pressed="${topOf(br)===p.id}">${esc(p.name.replace(/(?<!بن) عكيلة$/,''))}</button>`).join('');
  if(!br){const a=by('m0'),c=by('m1');$('tr').innerHTML=a&&c?`<div class="box"><div style="padding:22px 10px 24px;--c:var(--olive)" class="ov">${nd(a,1)}<i></i>${nd(c,1)}<i></i><div class="six">${six.map(p=>`<div>${bb(p)}</div>`).join('')}</div></div></div><div class="acts" style="margin-top:14px"><button data-f="1">اعرض الشجرة كلها</button></div>`:'';
   $('loose').innerHTML=LH}
  else if(phone()){const p=by(br),c=up(p),box=(q,big)=>`<i></i><div class="kd${big?'':' sm'}"><h3>أبناء ${esc(big>1?q.name+' بن '+by(q.parent).name:q.name)} (${kids(q.id).length})</h3><div>${kids(q.id).map(k=>k.id===br?nd(k,1):!kids(k.id).length?nd(k):pth.has(k.id)?`<button class="nd pt" data-b="${RT.includes(k.id)?'':esc(k.id)}">${esc(k.name)}</button>`:shut(k)).join('')}</div></div>`,down=(q,n)=>kids(q.id).length?box(q,n)+kids(q.id).map(k=>down(k,n+1)).join(''):'';$('loose').innerHTML='';
   $('tr').innerHTML=`<div class="acts" style="margin-top:16px"><button data-b="">الفروع كلها</button><button data-f="1">اعرض الشجرة كلها</button></div><div class="box"><div class="dr" style="--c:${hue(topOf(br)||br)}">${c[0]===p?nd(p,1):`<button class="nd pt" data-b="${RT.includes(c[0].id)?'':esc(c[0].id)}">${esc(c[0].name)}</button>`}${c.slice(0,-1).map(q=>kids(q.id).length<2&&!RT.includes(by(q.id).parent)&&kids(q.id)[0]!==p?`<i></i><button class="nd pt" data-b="${RT.includes(kids(q.id)[0].id)?'':esc(kids(q.id)[0].id)}">${esc(kids(q.id)[0].name)}</button>`:box(q,0)).join('')}${down(p,1)}</div></div>`}
  else{const p=by(br),c=up(p),h=cur();$('loose').innerHTML=br==='m0'?LH:'';
-  $('tr').innerHTML=`<div class="box"><div class="zb"><strong>${full?'الشجرة كلها':esc(p.name)}</strong><button data-f="1">${full?'رجوع':'الشجرة كلها'}</button><button data-z="1" aria-label="تكبير">+</button><button data-z="-1" aria-label="تصغير">−</button></div>${h.parent?`<p class="mut" style="padding:10px 14px 0;font-size:15px">${esc(nas(h))}</p>`:''}<div id="sc" tabindex="0" aria-label="مخطط الشجرة"><div class="oc" style="--c:${hue(topOf(h.id)||h.id)};zoom:${zm}"><ul>${node(c[0])}</ul></div></div></div>`}
+  $('tr').innerHTML=`<div class="box"><div class="zb"><strong>${full?'الشجرة كلها':esc(p.name)}</strong>${auto?'':`<button data-f="1">${full?'رجوع':'الشجرة كلها'}</button>`}<button data-z="1" aria-label="تكبير">+</button><button data-z="-1" aria-label="تصغير">−</button></div>${h.parent?`<p class="mut" style="padding:10px 14px 0;font-size:15px">${esc(nas(h))}</p>`:''}<div id="sc" tabindex="0" aria-label="مخطط الشجرة"><div class="oc" style="--c:${hue(topOf(h.id)||h.id)};zoom:${zm}"><ul>${wide()?lay(c[0]):node(c[0])}</ul></div></div></div>`}
  const w=by(sel);$('who').hidden=!w;if(w)$('who').innerHTML=`<button class="x" data-x="1" aria-label="إغلاق">إغلاق</button>${w.img?`<img src="${esc(w.img)}" alt="${esc(w.name)}" style="float:inline-end;width:84px;height:84px;object-fit:cover;object-position:top;border-radius:14px;margin-inline-start:12px">`:''}<h3>${esc(nas(w))}</h3><p class="mut">${ST[w.st]?ST[w.st]+(w.year?'، '+esc(w.year):'')+'. ':''}عدد الأبناء في الشجرة: ${kids(w.id).length}</p>${w.text?`<p>${esc(w.text)}</p>`:''}${w.link?`<p><a href="#${esc(w.link)}" style="color:var(--olive);font-weight:600">اقرأ السيرة</a></p>`:''}${['o1','g1','g2'].some(i=>under(w,i))?`<p><small>${NOTE}</small></p>`:''}${w.src?`<p><small class="mut">المصدر: ${esc(w.src)}</small></p>`:''}`}
 const nw=(n,h)=>`<article class="nw"><div><span class="k">${esc(n.kind)}</span>${n.date?`<br><small class="mut">${esc(fdate(n.date))}</small>`:''}</div><div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${n.img&&!h?`<img src="${esc(n.img)}" alt="${esc(n.title)}">`:''}${n.img2&&!h?`<img src="${esc(n.img2)}" alt="إعلان: ${esc(n.title)}" loading="lazy" style="display:block;width:min(420px,100%)">`:''}</div></article>`;
 const short=p=>{const t=line(p).slice(0,4).join(' بن ');return t.includes('عكيلة')?t:t+' عكيلة'};
@@ -585,7 +610,7 @@ const card=p=>`<div>${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}
 const under=(p,id)=>{while(p){if(p.id===id)return true;p=by(p.parent)}return false};
 const popts=(v,me)=>`<option value="">أبوه غير محدد</option><option value="root"${v==='root'||(!v&&!D.people.length)?' selected':''}>هو رأس الشجرة</option>`+D.people.filter(p=>!p.only&&(!me||!under(p,me))).map(p=>`<option value="${esc(p.id)}"${p.id===v?' selected':''}>${esc(line(p).slice(0,3).join(' بن '))}</option>`).join('');
 const ALB=['صورة قديمة','وثيقة'];
-function draw(){olive();tree(); $('cnt').textContent='عدد الأسماء الآن: '+D.people.filter(p=>!p.only).length+'.';
+function draw(){olive();tree();if(wide())fit(); $('cnt').textContent='عدد الأسماء الآن: '+D.people.filter(p=>!p.only).length+'.';
  const isA=n=>ALB.includes(n.kind),N=D.news.filter(n=>!isA(n)).sort((a,b)=>(b.date||b.s||'').localeCompare(a.date||a.s||''));const none='<p class="mut" style="margin-top:12px">لا أخبار بعد. أرسل أول خبر من صفحة «أضِف».</p>';
  $('nl').innerHTML=N.map(n=>nw(n)).join('')||none;$('hnews').innerHTML=N.slice(0,3).map(n=>nw(n,1)).join('')||none;
  const A=D.news.filter(isA).reverse();$('alb').innerHTML=A.length?`<h3 style="font-size:21px;margin-top:34px">من مشاركات أبناء العائلة</h3>`+A.map(n=>`<figure style="margin:20px 0 0">${n.img?`<img src="${esc(n.img)}" alt="${esc(n.text||n.kind)}" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:18px">`:''}<figcaption class="mut" style="margin-top:8px">${esc(n.text||n.kind)}${n.by?` <small>(من: ${esc(n.by)})</small>`:''}</figcaption></figure>`).join(''):'';
@@ -600,7 +625,7 @@ function draw(){olive();tree(); $('cnt').textContent='عدد الأسماء ال
  $('nls').innerHTML=D.news.map(n=>`<div class="row" data-w="${esc(n.id)}"><span>${esc(n.title||n.kind+(n.text?': '+n.text.slice(0,60):''))}</span><button data-a="del">احذف</button></div>`).join('')}
 
 function route(){const v=location.hash.slice(1).split('=')[0],k=$('v-'+v)?v:'home';if(k==='fill'){fid=decodeURIComponent(location.hash.split('=')[1]||'');fop='';fill()}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+k);
- document.querySelectorAll('nav a,.top2 a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+ document.querySelectorAll('nav a,.top2 a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(k==='tree'&&wide())fit();scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.go).scrollIntoView()));
 const see=()=>{const n=cur()&&$('tr').querySelector(`[data-p="${CSS.escape(cur().id)}"]`);if(n){n.scrollIntoView({block:'center',inline:'nearest'});mid(cur().id)}else(br?$('tr'):$('fm')).scrollIntoView({block:'start'})};
@@ -612,6 +637,7 @@ document.querySelector('#v-tree').addEventListener('click',e=>{const b=e.target.
  else if(d.r){sel=d.r;full=false;foc='';const x=by(sel);br=RT.includes(sel)?'':kids(sel).length||!x.parent||RT.includes(x.parent)?sel:x.parent;$('res').innerHTML='';$('fm').textContent='';$('find').value='';tree();fit();see()}
  else if(d.p){const s=$('sc')?.scrollLeft;sel=d.p;tree();if($('sc'))$('sc').scrollLeft=s;document.querySelector(`#tr [data-p="${CSS.escape(sel)}"]`)?.focus({preventScroll:true})}});
 addEventListener('hashchange',()=>{if(location.hash==='#tree'&&br)fit()});
+let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===rw)return;clearTimeout(rt);rt=setTimeout(()=>{const a=rw>=1000;rw=innerWidth;if(a||wide()){tree();fit()}},150)});
 $('find').addEventListener('input',e=>{const q=norm(e.target.value.trim()),h=q?D.people.filter(p=>!p.only&&norm(nas(p).replace(/ بن /g,' ')).startsWith(q)||q&&!p.only&&norm(p.name).includes(q)):[];
  $('fm').textContent=q?(h.length?'عدد النتائج: '+h.length+(h.length>12?'، وهذه أولها. اكتب اسم الأب أيضًا للتضييق.':''):'لا يوجد هذا الاسم. يمكنك إضافته من صفحة «أضِف».'):'';
  $('res').innerHTML=h.slice(0,12).map(p=>`<button data-r="${esc(p.id)}">${esc(short(p))}</button>`).join('')});
