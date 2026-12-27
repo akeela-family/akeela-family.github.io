@@ -357,11 +357,26 @@ form{display:grid;gap:16px;margin-top:20px}.two{display:grid;grid-template-colum
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}.row span{flex:1 1 150px}.row button{padding:6px 14px;font-size:15px}
 #v-admin h3{margin-top:38px}
 </style>
+<style>
+#ft ul{list-style:none;margin:0;padding:0 16px 0 0;border-inline-start:2px solid var(--line)}#ft>ul{border:0;padding:0}
+#ft .rw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 0}#ft .rw b{font-weight:600}#ft .rw button{min-height:40px;padding:5px 14px;font-size:15px}
+#ft .nw2{background:var(--tint);border-radius:14px;padding:7px 12px;margin-block:4px}#ft select{width:auto;min-height:40px;padding:4px 10px;font-size:15px}
+#ft .ad{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px}#ft .ad input{flex:1 1 180px;min-width:0}#ft .ad small{flex-basis:100%;color:var(--mid)}
+#fr{display:grid;gap:8px;margin-top:12px}#fr button{text-align:start}
+</style>
+<section id="v-fill" hidden><div class="in pg" style="max-width:720px"><h2>املأ فرعك في الشجرة</h2>
+ <div id="fsent" class="msg" role="status" hidden></div>
+ <div id="fa0"><p style="margin-top:10px">ابحث عن اسمك، أو اسم أبيك أو جدّك، ثم أضِف الأسماء تحته.</p><label style="display:block;margin-top:16px">اكتب الاسم<input id="fq" type="search" autocomplete="off" placeholder="مثال: محمد سمير" style="margin-top:6px"></label><div id="fr"></div></div>
+ <div id="fa1" hidden><p style="margin-top:10px">اضغط «أضِف أبناءه» بجانب أي اسم، واكتب الأسماء. لإضافة إخوتك أضِفهم تحت أبيك، ولإضافة أولاد عمك أضِفهم تحت عمك.</p><p class="mut">الشجرة للذكور كما في كتب الأنساب.</p>
+ <div class="acts" style="margin-top:14px"><button id="fup" type="button"></button><button id="fch" type="button">اختر شخصًا آخر</button></div><h3 id="fh" style="font-size:20px;margin-top:22px"></h3><div id="ft" style="margin-top:8px"></div>
+ <form id="ff"><p id="fc" style="font-weight:600" aria-live="polite"></p><label>اسمك<input id="fn" autocomplete="name" maxlength="80"></label><label>رقم جوالك <small>(اختياري، يراه المشرف فقط)</small><input id="fp" type="tel" dir="ltr" autocomplete="tel" maxlength="25"></label><p id="fe" role="alert" style="color:#9c2b12;font-weight:500"></p><button class="main" style="min-height:54px;font-size:18px">أرسل الأسماء</button><p class="mut" style="font-size:14px">ما تكتبه محفوظ في جهازك حتى ترسله. ويراجعه المشرف قبل أن يظهر في الشجرة.</p></form>
+ <div style="border-top:1px solid var(--line);margin-top:34px;padding-top:20px"><p>تعرف من يكمل هذا الفرع؟ أرسل له رابطه.</p><div class="acts" style="margin-top:10px"><a class="btn" id="fw" target="_blank" rel="noopener">أرسله على واتساب</a><button id="fl" type="button">انسخ الرابط</button></div></div></div>
+</div></section>
 <section id="v-admin" hidden><div class="in pg" style="max-width:820px"><h2>لوحة المشرف</h2><p class="ex" id="pvw">هذه نسخة معاينة: اللوحة مفتوحة لتجرّبها، وما تضيفه يُحفظ في جهازك وحده. في الموقع المنشور تُفتح بتسجيل دخولك فقط.</p>
  <div id="gate" hidden><p style="margin-top:14px">هذه الصفحة لمشرف الموقع.</p><div class="acts"><button id="gin" class="main">ادخل بحساب Google</button></div></div><p id="am2" role="status" style="margin-top:12px;font-weight:500"></p>
  <div id="panel"><div class="acts" id="gob" hidden><button id="gout">تسجيل الخروج</button></div>
  <h3>بانتظار اعتمادك</h3><div id="qs"></div>
- <h3>أضِف مباشرة</h3><p class="mut">من صفحة <a href="#share" style="color:var(--olive)">أضِف</a>، ثم اعتمده من هنا.</p>
+ <h3>رابط لتعبئة الشجرة</h3><p>أرسله لمن تثق به من العائلة، فيضيف أسماء فرعه بسهولة. وما يضيفه يصلك هنا لتعتمده بضغطة واحدة.</p><div class="acts" style="margin-top:10px"><a class="btn main" href="#fill">اختر الفرع وأرسل رابطه</a></div><h3>أضِف مباشرة</h3><p class="mut">من صفحة <a href="#share" style="color:var(--olive)">أضِف</a>، ثم اعتمده من هنا.</p>
  <h3>نبذة العائلة</h3><p class="mut">السطر الذي يبدأ بعلامة ## يظهر عنوانًا.</p><textarea id="ae" rows="7" aria-label="نبذة العائلة" style="margin-top:10px"></textarea><div class="acts" style="margin-top:10px"><button id="as" class="ok">احفظ النبذة</button><span id="am" role="status"></span></div>
  <h3>الأسماء</h3><div id="pls"></div><h3>الأخبار</h3><div id="nls"></div></div></div></section>
 </main>
@@ -572,12 +587,13 @@ function draw(){olive();tree(); $('cnt').textContent='عدد الأسماء ال
  const e=t=>`<p class="mut">لم تُضَف أسماء بعد. <a href="#share" style="color:var(--olive)">أضِف اسم ${t}</a></p>`;
  $('mc').textContent='('+D.people.filter(p=>p.st==='martyr').length+')';$('m1').innerHTML=D.people.filter(p=>p.st==='martyr').sort((a,b)=>!!b.img-!!a.img).map(card).join('')||e('شهيد');$('m2').innerHTML=D.people.filter(p=>p.st==='dead').sort((a,b)=>!!b.img-!!a.img).map(card).join('')||e('متوفى');
  $('qs').innerHTML=D.pending.map(q=>`<div class="q" data-q="${esc(q.id)}"><small class="mut">من: ${esc(q.by||'بلا اسم')}${q.tel?` <bdi dir="ltr">${esc(q.tel)}</bdi>`:''}</small>${
+  q.t==='branch'?`<b>${cnt(q.list.length)} لفرع ${esc(by(q.root)?nas(by(q.root)):'غير معروف')}</b><p class="mut">صحّح الاسم إن لزم، وامسحه إن لم ترد إضافته.</p>${q.list.map(([i,n,p,s],x)=>{const f=q.list.find(y=>y[0]===p),P=by(p);return `<label style="display:grid;gap:4px"><span>ابن ${esc(f?f[1]+(by(f[2])?' '+by(f[2]).name:''):P?line(P).slice(0,3).join(' '):'غير معروف')}${ST[s]?' <small>('+ST[s]+')</small>':''}${P&&kids(p).some(k=>norm(k.name)===norm(n))?' <small style="color:#9c2b12">هذا الاسم موجود عنده من قبل</small>':''}</span><input data-l="${x}" value="${esc(n)}"></label>`}).join('')}<div class="acts" style="margin:0"><button class="ok" data-a="yes">اعتمد الأسماء كلها</button><button data-a="no">ارفض</button></div></div>`:
   q.t==='person'?`<div class="two"><label>الاسم<input data-k="name" value="${esc(q.name)}"></label><label>الأب<select data-k="parent">${popts(q.parent)}</select></label></div>${q.full?`<p class="mut">كتب المرسل الاسم هكذا: ${esc(q.full)}${q.parent?'. واقترحنا الأب من الشجرة، فتأكد منه.':''}</p>`:''}${q.st?`<p>${ST[q.st]}${q.year?'، '+esc(q.year):''}</p>`:''}`:q.t==='news'?`<div class="two"><label>عنوان الخبر<input data-k="title" value="${esc(q.title)}"></label><label>النوع<select data-k="kind">${['خبر عام','زواج','مولود','نجاح وتخرّج','عزاء','لقاء عائلي'].map(k=>`<option${k===q.kind?' selected':''}>${k}</option>`).join('')}</select></label></div><label>التاريخ<input data-k="date" type="date" value="${esc(q.date)}"></label>`:q.t==='photo'||q.t==='doc'?`<b>${q.t==='doc'?'وثيقة':'صورة قديمة'}</b>`:'<b>معلومة عن تاريخ العائلة</b>'}<label>النص<textarea data-k="text" rows="3">${esc(q.text)}</textarea></label>${q.img?`<img src="${esc(q.img)}" alt="الصورة المرفقة">`:''}<div class="acts" style="margin:0"><button class="ok" data-a="yes">${q.t==='info'?'أضِفها إلى النبذة':'اعتمد وانشر'}</button><button data-a="no">ارفض</button></div></div>`).join('')||'<p class="mut">لا شيء بانتظارك الآن.</p>';
  $('ae').value=D.about;
  $('pls').innerHTML=D.people.map(p=>`<div class="row" data-r="${esc(p.id)}"><span>${esc(line(p).slice(0,3).join(' بن '))}</span><button data-a="ren">عدّل</button><button data-a="del">احذف</button></div>`).join('');
  $('nls').innerHTML=D.news.map(n=>`<div class="row" data-w="${esc(n.id)}"><span>${esc(n.title||n.kind+(n.text?': '+n.text.slice(0,60):''))}</span><button data-a="del">احذف</button></div>`).join('')}
 
-function route(){const v=location.hash.slice(1),k=$('v-'+v)?v:'home';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+k);
+function route(){const v=location.hash.slice(1).split('=')[0],k=$('v-'+v)?v:'home';if(k==='fill'){fid=decodeURIComponent(location.hash.split('=')[1]||'');fop='';fill()}document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+k);
  document.querySelectorAll('nav a,.top2 a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.go).scrollIntoView()));
@@ -624,7 +640,8 @@ const sure=b=>{if(b.dataset.y)return true;b.dataset.y=1;b.textContent='اضغط 
 $('v-admin').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,Q=b.closest('[data-q]'),r=b.closest('[data-r]'),w=b.closest('[data-w]');
  if(Q){const q=D.pending.find(x=>x.id===Q.dataset.q);if(a==='no'&&!sure(b))return;
   if(a==='yes'){Q.querySelectorAll('[data-k]').forEach(i=>q[i.dataset.k]=i.value.trim());
-   if(q.t==='person'){D.people.push({id:q.id,name:q.name,parent:q.parent==='root'?'':q.parent,st:q.st,year:q.year,text:q.text,img:q.img||'',loose:!q.parent});open.add(q.parent==='root'||!q.parent?q.id:q.parent)}
+   if(q.t==='branch'){Q.querySelectorAll('[data-l]').forEach(i=>q.list[i.dataset.l][1]=i.value.trim());const no=new Set(q.list.filter(x=>!x[1]).map(x=>x[0]));q.list.forEach(x=>{if(no.has(x[2]))no.add(x[0])});for(const [id,name,parent,st] of q.list)if(!no.has(id)&&!by(id))D.people.push({id,name,parent,st:ST[st]?st:'',year:'',text:'',img:'',loose:false})}
+   if(q.t==='person'&&!by(q.id)){D.people.push({id:q.id,name:q.name,parent:q.parent==='root'?'':q.parent,st:q.st,year:q.year,text:q.text,img:q.img||'',loose:!q.parent});open.add(q.parent==='root'||!q.parent?q.id:q.parent)}
    if(q.t==='news')D.news.push({id:q.id,kind:q.kind,title:q.title,date:q.date,text:q.text,img:q.img||''});if(q.t==='photo'||q.t==='doc')D.news.push({id:q.id,kind:q.t==='doc'?ALB[1]:ALB[0],title:'',date:'',text:q.text,by:q.by,img:q.img||''});if(q.t==='info')D.about=(D.about?D.about+'\n\n':'')+q.text}
   D.pending=D.pending.filter(x=>x!==q);if(a==='no'){draw();if(LIVE)B.unpend(q.id).catch(()=>say('تعذّر الحذف. أعد المحاولة.'));else save()}else save().then(ok=>{if(ok&&LIVE)B.unpend(q.id).catch(()=>{});else if(LIVE){D.pending.push(q);draw()}})}
  if(w&&sure(b)){D.news=D.news.filter(n=>n.id!==w.dataset.w);save()}
@@ -640,7 +657,33 @@ if(LIVE){$('pvw').hidden=true;$('panel').hidden=true;$('gate').hidden=false;
  addEventListener('hashchange',()=>{if(location.hash==='#admin')adm()});if(location.hash==='#admin')adm();
  $('gin').addEventListener('click',()=>{if(!B)return adm();B.login().catch(e=>say(e?.code==='auth/popup-blocked'?'المتصفح منع نافذة الدخول. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.':'لم يكتمل الدخول. أعد المحاولة.'))});
  $('gout').addEventListener('click',()=>B.logout());
- (async()=>{try{B??=await import('./db.js');const d=await B.load();if(d){const p=D.pending;D={...d,pending:p};migrate();draw()}}catch{}})()}
+ (async()=>{try{B??=await import('./db.js');const d=await B.load();if(d){const p=D.pending;D={...d,pending:p};migrate();draw();if(location.hash.startsWith('#fill'))fill()}}catch{}})()}
+// تعبئة فرع كامل من رابط خاص: كل ما يُضاف يذهب إلى المراجعة
+let fid='',fop='',fnew=[];try{fnew=JSON.parse(localStorage.getItem('akeela-br')||'[]')}catch{}
+const keep=()=>mem('akeela-br',JSON.stringify(fnew)),furl=()=>location.href.split('#')[0].split('?')[0]+'#fill='+encodeURIComponent(fid);
+function frow(p,nw){const id=p.id,K=nw?[]:kids(id),N=fnew.filter(x=>x.parent===id);return `<li><div class="rw${nw?' nw2':''}"><b>${esc(p.name)}</b>${nw?`<select data-s="${esc(id)}" aria-label="حالة ${esc(p.name)}"><option value="">حيّ</option><option value="dead"${p.st==='dead'?' selected':''}>متوفى</option><option value="martyr"${p.st==='martyr'?' selected':''}>شهيد</option></select>`:ST[p.st]?`<small class="mut">${ST[p.st]}</small>`:''}<button type="button" data-o="${esc(id)}">+ أضِف أبناءه</button>${nw?`<button type="button" data-d="${esc(id)}" aria-label="احذف ${esc(p.name)}">احذف</button>`:''}</div>${fop===id?`<div class="ad"><input id="fi" autocomplete="off" enterkeyhint="done" maxlength="300" placeholder="اسم الابن فقط، مثل: أحمد" aria-label="أسماء أبناء ${esc(p.name)}"><button type="button" class="ok" data-g="1">أضِف</button><small>أكثر من ابن؟ افصل بينهم بفاصلة: أحمد، خالد، يوسف</small></div>`:''}${K.length||N.length?`<ul>${K.map(k=>frow(k)).join('')}${N.map(k=>frow(k,1)).join('')}</ul>`:''}</li>`}
+function fill(foc){const p=by(fid);fnew=fnew.filter(x=>by(x.parent)||[...fnew,...sentB].some(y=>y.id===x.parent));$('fa0').hidden=!!p;$('fa1').hidden=!p;if(!p)return;const v=$('fi')?.value||'';
+ $('fh').textContent=nas(p);const P=by(p.parent);$('fup').hidden=!P||p.id==='m1';$('fup').textContent=P?'اصعد إلى أبيه: '+P.name:'';
+ $('ft').innerHTML=`<ul>${frow(p)}</ul>`;if($('fi')){$('fi').value=foc?'':v;if(foc)$('fi').focus()}
+ $('fc').textContent=fnew.length?'أضفت حتى الآن: '+cnt(fnew.length):'';$('fn').value||=mem('akeela-n');$('fp').value||=mem('akeela-p');
+ $('fw').href='https://wa.me/?text='+encodeURIComponent('السلام عليكم، هذا رابط فرع '+line(p).slice(0,3).join(' ')+' في شجرة عائلة عكيلة. افتحه وأضِف الأسماء الناقصة:\n'+furl())}
+const fadd=()=>{const i=$('fi');if(!i||!fop)return;const a=i.value.split(/[،,\n؛;]+/).map(s=>s.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean);if(!a.length)return i.focus();a.forEach(name=>fnew.push({id:uid(),name,parent:fop,st:''}));i.value='';keep();$('fe').textContent='';$('fsent').hidden=true;fill(1)};
+$('ft').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.g)fadd();else if(d.o){if($('fi')?.value.trim())fadd();fop=d.o;fill(1)}else if(d.d){const k=new Set([d.d]);fnew.forEach(x=>{if(k.has(x.parent))k.add(x.id)});fnew=fnew.filter(x=>!k.has(x.id));if(k.has(fop))fop='';keep();fill()}});
+$('ft').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fi'){e.preventDefault();fadd()}});
+$('ft').addEventListener('change',e=>{const s=e.target.dataset.s;if(s){fnew.find(x=>x.id===s).st=e.target.value;keep()}});
+$('fq').addEventListener('input',e=>{const q=norm(e.target.value).replace(/ (بن|ابن) /g,' ').replace(/ عكيله$/,'');const h=q?D.people.filter(p=>!p.only&&(norm(line(p).join(' ')).startsWith(q)||norm(p.name).includes(q))).slice(0,12):[];$('fr').innerHTML=h.map(p=>`<button type="button" data-i="${esc(p.id)}">${esc(nas(p))}</button>`).join('')||(q?'<p class="mut">لم نجد هذا الاسم. جرّب اسم الأب أو الجد. وإن لم تجد فرعك كله، <a href="#share" data-add="person" style="color:var(--olive)">أضِف شخصية</a>.</p>':'')});
+$('fr').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){$('fsent').hidden=true;location.hash='fill='+encodeURIComponent(b.dataset.i)}});
+$('fup').addEventListener('click',()=>location.hash='fill='+encodeURIComponent(by(fid).parent));
+$('fch').addEventListener('click',()=>{$('fq').value='';$('fr').innerHTML='';location.hash='fill'});
+$('fl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(furl());$('fl').textContent='نُسخ الرابط'}catch{$('fl').textContent=furl()}setTimeout(()=>$('fl').textContent='انسخ الرابط',4000)});
+$('ff').addEventListener('submit',async e=>{e.preventDefault();if($('fi')?.value.trim())fadd();const er=m=>{$('fe').textContent=m};if(!fnew.length)return er('أضِف اسمًا واحدًا على الأقل أولًا.');if(!$('fn').value.trim()){er('اكتب اسمك ليعرف المشرف من أرسل.');return $('fn').focus()}er('');mem('akeela-n',$('fn').value.trim());mem('akeela-p',$('fp').value.trim());
+ const bt=e.target.querySelector('button.main');bt.disabled=true;bt.textContent='جارٍ الإرسال…';const end=()=>{bt.disabled=false;bt.textContent='أرسل الأسماء'};let n=0;
+ while(fnew.length){const c=[];let z=0;while(c.length<fnew.length){const x=fnew[c.length],l=JSON.stringify([x.id,x.name,x.parent,x.st]).length+1;if(z+l>7000)break;z+=l;c.push(x)}
+  const q={id:uid(),t:'branch',by:$('fn').value.trim(),tel:$('fp').value.trim(),root:fid,list:c.map(x=>[x.id,x.name,x.parent,x.st])};
+  if(LIVE){try{B??=await import('./db.js');await B.send(q);if(isAdmin)D.pending.push(q)}catch{end();fill();return er('تعذّر الإرسال. تأكد من الإنترنت ثم أعد المحاولة، والأسماء محفوظة كما هي.')}}else D.pending.push(q);
+  n+=c.length;sentB.push(...c);fnew=fnew.slice(c.length);keep()}
+ if(!LIVE)await save();else if(isAdmin)draw();sentB=[];end();fop='';fill();$('fsent').hidden=false;$('fsent').textContent='شكرًا لك، وصلت إضافتك ('+cnt(n)+'). ستظهر في الشجرة بعد مراجعة المشرف.';scrollTo(0,0)});
+let sentB=[];
 draw();pick('');route()
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
