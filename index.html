@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>عائلة عكيلة</title>
-<meta name="claude:search" content="موقع عائلة عكيلة: شجرة العائلة، ونبذة عنها، وأخبارها ومناسباتها، وصفحة لشهدائها وموتاها. يرسل أفراد العائلة الأسماء والأخبار من نموذج، ويعتمدها المشرف قبل ظهورها. تصميم عصري أبيض وأخضر بشعار رابطة آل عكيلة وزيتونة مرسومة. Family website, family tree, genealogy.">
+<title>عائلة عكيلة | Akkila Family</title>
+<meta name="description" content="موقع عائلة عكيلة في غزة وفلسطين والشتات: شجرة العائلة، وتاريخها وأصلها، وأعلامها، وشهداؤها، ووثائقها وأخبارها. Akkila Family: family tree, history and news.">
+<link rel="canonical" href="https://akeela-family.github.io/"><link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="عائلة عكيلة | Akkila Family"><meta property="og:title" content="عائلة عكيلة | Akkila Family"><meta property="og:description" content="موقع عائلة عكيلة في غزة وفلسطين والشتات: شجرة العائلة، وتاريخها وأصلها، وأعلامها، وشهداؤها، ووثائقها وأخبارها. Akkila Family: family tree, history and news."><meta property="og:url" content="https://akeela-family.github.io/"><meta property="og:image" content="https://akeela-family.github.io/share.jpg"><meta property="og:locale" content="ar_PS"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "عائلة عكيلة", "alternateName": ["Akkila Family", "Akeela Family", "Akila Family", "آل عكيلة", "موقع عائلة عكيلة", "رابطة آل عكيلة"], "url": "https://akeela-family.github.io/", "inLanguage": ["ar", "en"], "description": "موقع عائلة عكيلة في غزة وفلسطين والشتات: شجرة العائلة، وتاريخها وأصلها، وأعلامها، وشهداؤها، ووثائقها وأخبارها. Akkila Family: family tree, history and news.", "image": "https://akeela-family.github.io/share.jpg"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--tint:#eaf4ee;--soft:#f3f8f5;--ink:#14201a;--mid:#56645c;--olive:#08733f;--line:#d6e3db;--red:#c9201c}
@@ -43,12 +46,14 @@ nav a:not(.d){flex:1;display:grid;justify-items:center;padding:5px 0;font-size:1
 </style>
 <main>
 <section id="v-home">
- <div class="hero"><div class="in"><div class="t"><h1>عائلة عكيلة</h1>
+ <div class="hero"><div class="in"><div class="t"><h1>عائلة عكيلة <span lang="en" dir="ltr" style="display:block;text-align:right;font-size:.5em;font-weight:600;color:var(--olive)">Akkila Family</span></h1>
   <p class="aya">﴿وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا﴾</p><p class="mut"><small>سورة الحجرات: 13</small></p>
   <p style="margin-top:14px">لكل اسم في شجرتنا حبة زيتون على هذه الزيتونة، وتزيد كلما أضفنا اسمًا. <span id="cnt"></span></p>
-  <div class="acts"><a class="btn main" href="#tree">افتح الشجرة</a><a class="btn" href="#share">أضِف اسمًا أو خبرًا</a></div></div>
+  <div class="acts"><a class="btn main" href="#tree">افتح الشجرة</a><a class="btn" href="#share">أضِف إلى الموقع</a></div></div>
   <svg id="olive" viewBox="-10 0 680 500" role="img" aria-label="شجرة زيتون تحمل حبة لكل فرد في الشجرة"></svg></div></div>
  <div class="in cols"><div><h2>آخر الأخبار</h2><div id="hnews"></div></div><div><h2>تاريخ العائلة</h2><p id="habout"></p><p style="margin-top:12px"><a href="#about" style="color:var(--olive);font-weight:600">اقرأ التاريخ ومصادره</a></p></div></div>
+ <div class="in" style="padding-bottom:60px"><h2 style="font-size:24px">عندك شيء عن العائلة؟ أضِفه</h2><p class="mut">اضغط واختر، ولا تحتاج إلى حساب.</p><div class="add"><a href="#share" data-add="person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><b>شخصية</b><span>اسم في الشجرة، أو علم، أو شهيد، أو متوفى</span></a><a href="#share" data-add="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8"/></svg><b>خبر أو مناسبة</b><span>زواج، مولود، نجاح، عزاء، لقاء</span></a><a href="#share" data-add="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4zM4 16l5-5 4 4 2-2 5 4M15.5 10a1 1 0 1 0 0-.1"/></svg><b>صورة قديمة</b><span>صورة أو أكثر من ألبوم العائلة</span></a><a href="#share" data-add="doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><b>وثيقة</b><span>هوية، عقد، كتاب، رسالة، شهادة</span></a><a href="#share" data-add="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.1"/></svg><b>معلومة عن العائلة</b><span>قصة، نسب، أو تصحيح خطأ</span></a></div></div>
+ <div lang="en" dir="ltr" style="background:var(--soft);border-top:1px solid var(--line)"><div class="in" style="padding-block:36px"><h2 style="font-size:22px">Akkila Family</h2><p style="margin-top:8px;max-width:70ch">The Akkila family (عائلة عكيلة, also written Akeela or Akila) is an old Palestinian family from Gaza, with branches in Jaffa, Beersheba, Al-Majdal and Deir al-Balah. The earliest record we have dates to 1080 AH (about 1669 CE) in Ramla. This site holds our family tree, history, documents, news, and the memory of our martyrs and loved ones.</p></div></div>
 </section>
 
 <style>
@@ -112,7 +117,7 @@ nav a:not(.d){flex:1;display:grid;justify-items:center;padding:5px 0;font-size:1
 <h3 class="hh" id="h-6">قيد البحث</h3>
 <div class="bk"><h4>لقب «الشريف»</h4><p>كُتب اسم الشيخ علي أحمد عكيلة، عميد العائلة في مصر، بلقب «الشريف» على صورة معلقة تظهر خلفه في إحدى صوره. وبحثنا في صفحات من منتدى ديوان الأشراف الأدارسة وفي قائمتين منشورتين لأشراف محافظة الشرقية، فلم نجد اسم عكيلة. ولم تصلنا بعد وثيقة نسب.</p><p>من عنده وثيقة أو كتاب يذكر العائلة، <a href="#share" style="color:var(--olive)">فليرسله إلينا</a>.</p></div>
 
- <div class="acts"><a class="btn main" href="#figures">أعلام العائلة</a><a class="btn main" href="#documents">وثائق العائلة</a><a class="btn" href="#share">عندك معلومة عن تاريخ العائلة؟ أرسلها</a><a class="btn" href="#sources">المصادر والمراجع</a></div></div></section>
+ <div class="acts"><a class="btn main" href="#figures">أعلام العائلة</a><a class="btn main" href="#documents">وثائق العائلة</a><a class="btn" href="#share" data-add="info">أضِف معلومة عن العائلة</a><a class="btn" href="#sources">المصادر والمراجع</a></div></div></section>
 <style>
 .ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.ph figure{margin:0}.ph img{display:block;width:100%;height:auto;border-radius:14px}.ph figcaption{font-size:14px;color:var(--mid);margin-top:4px}
 #v-figures h4{font:600 18px Alexandria,Tahoma,sans-serif;color:var(--olive);margin:28px 0 0}#v-figures article p{margin-top:8px;font-size:17px}
@@ -231,8 +236,8 @@ nav a:not(.d){flex:1;display:grid;justify-items:center;padding:5px 0;font-size:1
 <h4>عمله</h4><p>من مؤسسي سوق السروجية، وعمل فيه منذ الخمسينيات. ويُعدّ أول من جلب إلى قطاع غزة ماركات عالمية من ماكينات الخياطة، في بداية الستينيات. واشتهر كذلك باستيراد الماكينات والدراجات الهوائية وصيانتها.</p>
 <h4>خلقه</h4><p>عُرف بالحكمة والطيبة وحسن المعاملة، وكانت له مكانة بين أهل السوق حتى عُدّ عمدتهم. رحمه الله وغفر له.</p>
 <p class="mut" style="font-size:15px;margin-top:22px">المصدر: نبذة «الشخصية رقم 131»، بتصرف.</p></article>
-<div class="acts"><a class="btn" href="#share">أرسل سيرة علم من أعلام العائلة</a></div></div></section>
-<section id="v-documents" hidden><div class="in pg" style="max-width:760px"><h2>وثائق العائلة وصورها</h2>
+<div class="acts"><a class="btn main" href="#share" data-add="person">أضِف شخصية</a></div></div></section>
+<section id="v-documents" hidden><div class="in pg" style="max-width:760px"><h2>وثائق العائلة وصورها</h2><div class="acts" style="margin-top:14px"><a class="btn main" href="#share" data-add="photo">أضِف صورة قديمة</a><a class="btn main" href="#share" data-add="doc">أضِف وثيقة</a></div><div id="alb"></div>
 <h3 style="font-size:21px;margin-top:24px">صيادو العائلة في يافا، 1945م</h3>
 <p style="margin-top:8px;font-size:17px">في 2 أيلول (سبتمبر) 1945م رفع عشرة من أصحاب قوارب الصيد في يافا طلبًا إلى مأمور مصايد الأسماك. ذكروا أن غزل شباكهم تلف ولم يعد يصلح للصيد، وطلبوا غزلًا جديدًا لكل قارب. وخمسة منهم من عائلة عكيلة، وتحت كل اسم رقم قاربه:</p>
 <ul style="margin:12px 0 0;padding-inline-start:22px;font-size:17px"><li>محمد عكيلة: القاربان 467 و16</li><li>جميل عكيلة: القارب 45</li><li>محمد عكيلة: القارب 383</li><li>حسن عكيلة: القارب 37</li><li>عوض عكيلة: القارب 258</li></ul>
@@ -278,7 +283,7 @@ nav a:not(.d){flex:1;display:grid;justify-items:center;padding:5px 0;font-size:1
 <figure style="margin:30px 0 0"><img loading="lazy" src="ali-masr-3.jpg" alt="الشيخ علي أحمد عكيلة بجلباب أبيض وطاقية، وخلفه صور معلقة على الجدار" style="display:block;width:min(400px,100%);height:auto;border-radius:18px"><figcaption class="mut" style="margin-top:8px">الشيخ علي أحمد عكيلة، عميد آل عكيلة في مصر، رحمه الله. وعلى الصورة المعلقة خلفه كُتب اسمه بلقب «الشريف».</figcaption></figure>
 <figure style="margin:30px 0 0"><img loading="lazy" src="album-7.jpg" alt="ستة رجال يجلسون متجاورين في غرفة، صورة ملونة قديمة" style="display:block;width:100%;height:auto;border-radius:18px"><figcaption class="mut" style="margin-top:8px">صورة من أواخر الثمانينيات أو أوائل التسعينيات. من اليمين: عصام علي أحمد حامد عكيلة «أبو عبد الكريم»، وأحمد سليم الزيات «أبو سليم»، وحيدر أحمد حامد عكيلة «أبو غازي»، وفتحي محمد حامد عكيلة «أبو محمد»، وحسن علي أحمد حامد عكيلة «أبو علي»، وأحمد علي أحمد عكيلة «أبو عامر».</figcaption></figure>
 <figure style="margin:30px 0 0"><img loading="lazy" src="album-3.jpg" alt="سبعة رجال في صورة استوديو قديمة، خمسة واقفون واثنان جالسان" style="display:block;width:100%;height:auto;border-radius:18px"><figcaption class="mut" style="margin-top:8px">صورة قديمة من ألبوم العائلة، لم تصلنا أسماء أصحابها بعد. إن عرفت أحدًا منهم فأرسل إلينا اسمه.</figcaption></figure>
-<div class="acts"><a class="btn" href="#share">عندك وثيقة أو صورة قديمة؟ أرسلها</a></div></div></section>
+<div class="acts"><a class="btn main" href="#share" data-add="photo">أضِف صورة قديمة</a><a class="btn main" href="#share" data-add="doc">أضِف وثيقة</a></div></div></section>
 <section id="v-sources" hidden><div class="in pg" style="max-width:760px"><h2>المصادر والمراجع</h2><p class="mut" style="margin-bottom:20px">منها أُخذت نبذة العائلة وأسماء الشجرة الأولى وأسماء الشهداء.</p>
 <div class="bk"><h3>إتحاف الأعزة في تاريخ غزة</h3><p>الشيخ عثمان مصطفى الطباع. مكتبة اليازجي، غزة، 1999م. الجزء الثالث، القسم الثاني: الأنساب والعائلات، مادة «عكيلة»، ص 355.</p><p class="mut">أُخذ منه أصل الاسم، والفروع، والأسماء، والمواطن، والأعمال.</p></div>
 <div class="bk"><h3>معجم العشائر الفلسطينية</h3><p>محمد محمد حسن شُرّاب. الأهلية، عمّان، 2002م، ص 547.</p><p class="mut">أُخذت منه مواطن العائلة: غزة، والمجدل، ويافا، وبئر السبع.</p></div>
@@ -301,7 +306,7 @@ nav a:not(.d){flex:1;display:grid;justify-items:center;padding:5px 0;font-size:1
 #hnews .nw{grid-template-columns:minmax(0,1fr);padding-block:0 14px;margin-bottom:14px}
 @media(max-width:600px){.nw{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="v-news" hidden><div class="in pg" style="max-width:820px"><h2>أخبار العائلة ومناسباتها</h2><div id="nl" style="margin-top:10px"></div></div></section>
+<section id="v-news" hidden><div class="in pg" style="max-width:820px"><h2>أخبار العائلة ومناسباتها</h2><div class="acts" style="margin-top:14px"><a class="btn main" href="#share" data-add="news">أضِف خبرًا</a></div><div id="nl" style="margin-top:10px"></div></div></section>
 
 <style>
 .mem{padding:16px;text-align:center}.mem .in{background:var(--tint);border-radius:28px;max-width:1200px;padding-block:36px}.mem .aya{margin-top:12px}
@@ -318,17 +323,30 @@ form{display:grid;gap:16px;margin-top:20px}.two{display:grid;grid-template-colum
 .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}.ck input{width:22px;min-height:22px;height:22px;flex:none;margin-top:3px}
 .msg{background:var(--tint);border-radius:10px;padding:14px 16px;margin-top:18px}
 </style>
-<section id="v-share" hidden><div class="in pg" style="max-width:680px"><h2>أضِف إلى الموقع</h2><p class="mut">يراجع المشرف ما ترسله، ثم يظهر في الموقع.</p>
+<style>
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px}
+.add a{display:grid;gap:2px;align-content:start;padding:18px;border-radius:20px;background:var(--tint);color:var(--ink);text-decoration:none;border:1px solid transparent}.add a:hover{border-color:var(--olive)}
+.add svg{width:34px;height:34px;fill:none;stroke:var(--olive);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}.add b{font:600 18px/1.4 Alexandria,Tahoma,sans-serif}.add span{font-size:14px;line-height:1.6;color:var(--mid)}
+@media(max-width:600px){.add a{grid-template-columns:42px 1fr;column-gap:14px;padding:16px}.add svg{grid-row:1/3;align-self:center;margin:0;width:38px;height:38px}}
+.up{display:grid;justify-items:center;gap:4px;text-align:center;padding:24px 16px;border:2px dashed var(--olive);border-radius:20px;background:var(--soft);cursor:pointer;position:relative}.up input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.up:focus-within{outline:3px solid var(--olive);outline-offset:2px}.up b{color:var(--olive);font-size:18px}
+#pvs{display:flex;flex-wrap:wrap;gap:8px}#pvs img{width:92px;height:92px;object-fit:cover;border-radius:12px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.ch legend{font-weight:500;margin-bottom:6px;padding:0}.ch label{position:relative}.ch input{position:absolute;opacity:0;inset:0;min-height:0}.ch span{display:block;padding:9px 20px;border:1px solid #b9cdc1;border-radius:99px}.ch input:checked+span{background:var(--olive);border-color:var(--olive);color:#fff}.ch input:focus-visible+span{outline:3px solid var(--olive);outline-offset:2px}
+#f button.main{min-height:54px;font-size:18px}
+</style>
+<section id="v-share" hidden><div class="in pg" style="max-width:680px"><h2 id="sh">ماذا تريد أن تضيف؟</h2><p class="mut" id="sm">اضغط على واحدة، ولا تحتاج إلى حساب أو تسجيل.</p>
  <div id="sent" class="msg" role="status" hidden></div>
- <form id="f"><label>ماذا تريد أن تضيف؟<select id="ft"><option value="person">اسمًا في الشجرة، أو شهيدًا أو متوفى</option><option value="news">خبرًا أو مناسبة</option><option value="info">معلومة عن تاريخ العائلة</option></select></label>
- <div data-t="person" style="display:grid;gap:16px"><div class="two"><label>الاسم<input id="pn"></label><label>اسم الأب<select id="pf"></select></label></div>
-  <div class="two"><label>الحالة<select id="ps"><option value="">على قيد الحياة</option><option value="martyr">شهيد</option><option value="dead">متوفى</option></select></label><label id="yl" hidden>سنة الوفاة<input id="py" inputmode="numeric" maxlength="4"></label></div></div>
- <div data-t="news" style="display:grid;gap:16px" hidden><label>عنوان الخبر<input id="nt"></label><div class="two"><label>نوعه<select id="nk"><option>زواج</option><option>مولود</option><option>نجاح وتخرّج</option><option>عزاء</option><option>لقاء عائلي</option><option>خبر عام</option></select></label><label>التاريخ<input id="nd" type="date"></label></div></div>
- <label><span id="tl"></span><textarea id="tx" rows="4"></textarea></label>
- <label id="phl">صورة <small>(اختيارية)</small><input id="ph" type="file" accept="image/*"></label>
- <div class="two"><label>اسمك<input id="sn" autocomplete="name"></label><label>رقم للتواصل <small>(يراه المشرف فقط)</small><input id="sp" type="tel" dir="ltr"></label></div>
- <label class="ck"><input type="checkbox" id="cs"><span>الموقع يراه الجميع، وأصحاب الأسماء والصور (أو أهلهم) موافقون على نشرها.</span></label>
- <p id="er" role="alert" style="color:#9c2b12;font-weight:500"></p><button class="main">أرسل للمراجعة</button></form></div></section>
+ <div id="pick"><div class="add"><a href="#share" data-add="person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><b>شخصية</b><span>اسم في الشجرة، أو علم، أو شهيد، أو متوفى</span></a><a href="#share" data-add="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8"/></svg><b>خبر أو مناسبة</b><span>زواج، مولود، نجاح، عزاء، لقاء</span></a><a href="#share" data-add="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4zM4 16l5-5 4 4 2-2 5 4M15.5 10a1 1 0 1 0 0-.1"/></svg><b>صورة قديمة</b><span>صورة أو أكثر من ألبوم العائلة</span></a><a href="#share" data-add="doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><b>وثيقة</b><span>هوية، عقد، كتاب، رسالة، شهادة</span></a><a href="#share" data-add="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.1"/></svg><b>معلومة عن العائلة</b><span>قصة، نسب، أو تصحيح خطأ</span></a></div></div>
+ <form id="f" hidden style="margin-top:18px">
+ <label id="nl1" style="order:1">الاسم الكامل<input id="pn" placeholder="مثال: محمد أحمد سليم عكيلة"></label>
+ <fieldset class="ch" id="st1" style="order:2"><legend>هل هو</legend><label><input type="radio" name="ps" value="" checked><span>حيّ</span></label><label><input type="radio" name="ps" value="dead"><span>متوفى</span></label><label><input type="radio" name="ps" value="martyr"><span>شهيد</span></label></fieldset>
+ <div id="phl" style="order:3;display:grid;gap:10px"><div class="up"><b id="ut">اختر صورة</b><small class="mut" id="uh"></small><input id="ph" type="file" accept="image/*" aria-labelledby="ut"></div><div id="pvs"></div></div>
+ <label id="txl" style="order:4"><span id="tl"></span><textarea id="tx" rows="5" maxlength="6000"></textarea></label>
+ <label style="order:5">اسمك<input id="sn" autocomplete="name" maxlength="80"></label>
+ <label style="order:6">رقم جوالك <small>(اختياري، يراه المشرف فقط)</small><input id="sp" type="tel" dir="ltr" autocomplete="tel" maxlength="25"></label>
+ <p id="er" role="alert" style="order:7;color:#9c2b12;font-weight:500"></p>
+ <button class="main" style="order:8">أرسل</button>
+ <p class="mut" style="order:9;font-size:14px">يراجعها المشرف ثم تظهر في الموقع أمام الجميع. أرسل فقط ما يوافق أصحابه أو أهلهم على نشره.</p>
+ <button type="button" id="bk" style="order:10">رجوع واختيار شيء آخر</button></form></div></section>
 
 <style>
 .q{border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;display:grid;gap:12px;background:#fff}.q img{max-width:180px;border-radius:8px}
@@ -538,22 +556,22 @@ function tree(){if(br&&!by(br))br='';const T=tops(),six=kids('m1'),oth=T.filter(
 const nw=(n,h)=>`<article class="nw"><div><span class="k">${esc(n.kind)}</span>${n.date?`<br><small class="mut">${esc(fdate(n.date))}</small>`:''}</div><div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${n.img&&!h?`<img src="${esc(n.img)}" alt="${esc(n.title)}">`:''}${n.img2&&!h?`<img src="${esc(n.img2)}" alt="إعلان: ${esc(n.title)}" loading="lazy" style="display:block;width:min(420px,100%)">`:''}</div></article>`;
 const short=p=>{const t=line(p).slice(0,4).join(' بن ');return t.includes('عكيلة')?t:t+' عكيلة'};
 const card=p=>`<div>${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}<h3>${esc(short(p))}</h3>${p.year?`<p class="mut">${esc(p.year)}</p>`:''}<p>${esc(p.text)}</p>${p.link?`<p><a href="#${esc(p.link)}" style="color:var(--olive);font-weight:600">اقرأ السيرة</a></p>`:''}</div>`;
-const opts=(v,none)=>`<option value="">${none}</option>`+D.people.filter(p=>!p.only).map(p=>`<option value="${esc(p.id)}"${p.id===v?' selected':''}>${esc(line(p).slice(0,3).join(' بن '))}</option>`).join('');
 
 const under=(p,id)=>{while(p){if(p.id===id)return true;p=by(p.parent)}return false};
 const popts=(v,me)=>`<option value="">أبوه غير محدد</option><option value="root"${v==='root'||(!v&&!D.people.length)?' selected':''}>هو رأس الشجرة</option>`+D.people.filter(p=>!p.only&&(!me||!under(p,me))).map(p=>`<option value="${esc(p.id)}"${p.id===v?' selected':''}>${esc(line(p).slice(0,3).join(' بن '))}</option>`).join('');
+const ALB=['صورة قديمة','وثيقة'];
 function draw(){olive();tree(); $('cnt').textContent='عدد الأسماء الآن: '+D.people.filter(p=>!p.only).length+'.';
- const N=[...D.news].sort((a,b)=>(b.date||b.s||'').localeCompare(a.date||a.s||''));const none='<p class="mut" style="margin-top:12px">لا أخبار بعد. أرسل أول خبر من صفحة «أضِف».</p>';
+ const isA=n=>ALB.includes(n.kind),N=D.news.filter(n=>!isA(n)).sort((a,b)=>(b.date||b.s||'').localeCompare(a.date||a.s||''));const none='<p class="mut" style="margin-top:12px">لا أخبار بعد. أرسل أول خبر من صفحة «أضِف».</p>';
  $('nl').innerHTML=N.map(n=>nw(n)).join('')||none;$('hnews').innerHTML=N.slice(0,3).map(n=>nw(n,1)).join('')||none;
+ const A=D.news.filter(isA).reverse();$('alb').innerHTML=A.length?`<h3 style="font-size:21px;margin-top:34px">من مشاركات أبناء العائلة</h3>`+A.map(n=>`<figure style="margin:20px 0 0">${n.img?`<img src="${esc(n.img)}" alt="${esc(n.text||n.kind)}" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:18px">`:''}<figcaption class="mut" style="margin-top:8px">${esc(n.text||n.kind)}${n.by?` <small>(من: ${esc(n.by)})</small>`:''}</figcaption></figure>`).join(''):'';
  const ab=D.about||'لم تُكتب نبذة العائلة بعد. مكانها هنا: أصل العائلة، وبلدتها الأولى، وفروعها، وأبرز رجالها ونسائها.';$('ab').innerHTML=ab.split('\n').map(l=>l.startsWith('## ')?`<h3>${esc(l.slice(3))}</h3>`:l.trim()?`<p>${esc(l)}</p>`:'').join('');$('habout').textContent=ab.split('\n')[0];
  const e=t=>`<p class="mut">لم تُضَف أسماء بعد. <a href="#share" style="color:var(--olive)">أضِف اسم ${t}</a></p>`;
  $('mc').textContent='('+D.people.filter(p=>p.st==='martyr').length+')';$('m1').innerHTML=D.people.filter(p=>p.st==='martyr').sort((a,b)=>!!b.img-!!a.img).map(card).join('')||e('شهيد');$('m2').innerHTML=D.people.filter(p=>p.st==='dead').sort((a,b)=>!!b.img-!!a.img).map(card).join('')||e('متوفى');
- const pv=$('pf').value;$('pf').innerHTML=opts(pv,'غير موجود في القائمة');
  $('qs').innerHTML=D.pending.map(q=>`<div class="q" data-q="${esc(q.id)}"><small class="mut">من: ${esc(q.by||'بلا اسم')}${q.tel?` <bdi dir="ltr">${esc(q.tel)}</bdi>`:''}</small>${
-  q.t==='person'?`<div class="two"><label>الاسم<input data-k="name" value="${esc(q.name)}"></label><label>الأب<select data-k="parent">${popts(q.parent)}</select></label></div>${q.st?`<p>${ST[q.st]}${q.year?'، '+esc(q.year):''}</p>`:''}`:q.t==='news'?`<label>${esc(q.kind)}<input data-k="title" value="${esc(q.title)}"></label>`:'<b>معلومة عن تاريخ العائلة</b>'}<label>النص<textarea data-k="text" rows="3">${esc(q.text)}</textarea></label>${q.img?`<img src="${esc(q.img)}" alt="الصورة المرفقة">`:''}<div class="acts" style="margin:0"><button class="ok" data-a="yes">${q.t==='info'?'أضِفها إلى النبذة':'اعتمد وانشر'}</button><button data-a="no">ارفض</button></div></div>`).join('')||'<p class="mut">لا شيء بانتظارك الآن.</p>';
+  q.t==='person'?`<div class="two"><label>الاسم<input data-k="name" value="${esc(q.name)}"></label><label>الأب<select data-k="parent">${popts(q.parent)}</select></label></div>${q.full?`<p class="mut">كتب المرسل الاسم هكذا: ${esc(q.full)}${q.parent?'. واقترحنا الأب من الشجرة، فتأكد منه.':''}</p>`:''}${q.st?`<p>${ST[q.st]}${q.year?'، '+esc(q.year):''}</p>`:''}`:q.t==='news'?`<div class="two"><label>عنوان الخبر<input data-k="title" value="${esc(q.title)}"></label><label>النوع<select data-k="kind">${['خبر عام','زواج','مولود','نجاح وتخرّج','عزاء','لقاء عائلي'].map(k=>`<option${k===q.kind?' selected':''}>${k}</option>`).join('')}</select></label></div><label>التاريخ<input data-k="date" type="date" value="${esc(q.date)}"></label>`:q.t==='photo'||q.t==='doc'?`<b>${q.t==='doc'?'وثيقة':'صورة قديمة'}</b>`:'<b>معلومة عن تاريخ العائلة</b>'}<label>النص<textarea data-k="text" rows="3">${esc(q.text)}</textarea></label>${q.img?`<img src="${esc(q.img)}" alt="الصورة المرفقة">`:''}<div class="acts" style="margin:0"><button class="ok" data-a="yes">${q.t==='info'?'أضِفها إلى النبذة':'اعتمد وانشر'}</button><button data-a="no">ارفض</button></div></div>`).join('')||'<p class="mut">لا شيء بانتظارك الآن.</p>';
  $('ae').value=D.about;
  $('pls').innerHTML=D.people.map(p=>`<div class="row" data-r="${esc(p.id)}"><span>${esc(line(p).slice(0,3).join(' بن '))}</span><button data-a="ren">عدّل</button><button data-a="del">احذف</button></div>`).join('');
- $('nls').innerHTML=D.news.map(n=>`<div class="row" data-w="${esc(n.id)}"><span>${esc(n.title)}</span><button data-a="del">احذف</button></div>`).join('')}
+ $('nls').innerHTML=D.news.map(n=>`<div class="row" data-w="${esc(n.id)}"><span>${esc(n.title||n.kind+(n.text?': '+n.text.slice(0,60):''))}</span><button data-a="del">احذف</button></div>`).join('')}
 
 function route(){const v=location.hash.slice(1),k=$('v-'+v)?v:'home';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+k);
  document.querySelectorAll('nav a,.top2 a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
@@ -571,25 +589,39 @@ $('find').addEventListener('input',e=>{const q=norm(e.target.value.trim()),h=q?D
  $('fm').textContent=q?(h.length?'عدد النتائج: '+h.length+(h.length>12?'، وهذه أولها. اكتب اسم الأب أيضًا للتضييق.':''):'لا يوجد هذا الاسم. يمكنك إضافته من صفحة «أضِف».'):'';
  $('res').innerHTML=h.slice(0,12).map(p=>`<button data-r="${esc(p.id)}">${esc(short(p))}</button>`).join('')});
 
-const kind=()=>{const t=$('ft').value;document.querySelectorAll('[data-t]').forEach(d=>d.hidden=d.dataset.t!==t);$('phl').hidden=t==='info';$('yl').hidden=!$('ps').value;$('tl').textContent=t==='person'?'نبذة قصيرة (اختيارية)':t==='news'?'تفاصيل الخبر':'المعلومة ومصدرها'};
-$('ft').addEventListener('change',kind);$('ps').addEventListener('change',kind);
-const photo=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.75))};i.onerror=no;i.src=u});
-$('f').addEventListener('submit',async e=>{e.preventDefault();const t=$('ft').value,v=i=>$(i).value.trim(),bad=m=>{$('er').textContent=m};
- if(t==='person'&&!v('pn'))return bad('اكتب الاسم أولًا.');if(t==='news'&&!v('nt'))return bad('اكتب عنوان الخبر.');if(t==='info'&&!v('tx'))return bad('اكتب المعلومة.');
- if(!v('sn'))return bad('اكتب اسمك ليعرف المشرف من أرسل.');if(!$('cs').checked)return bad('أكّد الموافقة على النشر قبل الإرسال.');bad('');
- const q={id:uid(),t,text:v('tx'),by:v('sn'),tel:v('sp')};
- if(t==='person')Object.assign(q,{name:v('pn'),parent:$('pf').value,st:$('ps').value,year:$('ps').value?v('py'):''});if(t==='news')Object.assign(q,{title:v('nt'),kind:$('nk').value,date:$('nd').value});
- const f=$('ph').files[0];if(f&&t!=='info')try{q.img=await photo(f)}catch{return bad('تعذّر فتح الصورة. جرّب صورة بصيغة JPG أو PNG.')}
- const bt=e.target.querySelector('button.main');bt.disabled=true;bt.textContent='جارٍ الإرسال…';let ok;
- if(LIVE){try{B??=await import('./db.js');await B.send(q);ok=true;if(isAdmin){D.pending.push(q);draw()}}catch{bt.disabled=false;bt.textContent='أرسل للمراجعة';return bad('تعذّر الإرسال. تأكد من الإنترنت ثم أعد المحاولة، وما كتبته باقٍ كما هو.')}}else{D.pending.push(q);ok=await save()}
- bt.disabled=false;bt.textContent='أرسل للمراجعة';e.target.reset();kind();$('sent').hidden=false;$('sent').textContent=ok?'وصل إلى قائمة المراجعة، وسيظهر بعد اعتماد المشرف.':'أُضيف مؤقتًا، لكن جهازك لم يسمح بحفظه.';scrollTo(0,0)});
+const TY={person:['أضِف شخصية','اكتب ما تعرفه عنه','مولده، عمله، أخلاقه، أولاده، تاريخ وفاته… أي شيء تعرفه.','اختر صورته','اختيارية'],
+news:['أضِف خبرًا','اكتب الخبر','مثال: رُزق أحمد سمير عكيلة بمولود سمّاه آدم يوم الجمعة 5 أيلول.','اختر صورة للخبر','اختيارية'],
+photo:['أضِف صورة قديمة','من في الصورة؟ ومتى كانت؟','اكتب الأسماء من اليمين إلى اليسار إن عرفتها.','اختر الصورة','يمكنك اختيار أكثر من صورة'],
+doc:['أضِف وثيقة','ما هذه الوثيقة؟','مثال: هوية جدي من زمن الانتداب.','صوّر الوثيقة أو اخترها','يمكنك اختيار أكثر من صورة'],
+info:['أضِف معلومة','اكتب المعلومة','ومن أين عرفتها، إن أمكن.','','']};
+let ty='',fs=[];const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k)||'':localStorage.setItem(k,v)}catch{return''}};
+function pick(k){ty=TY[k]?k:'';const x=TY[ty],al=ty==='photo'||ty==='doc';$('pick').hidden=!!ty;$('f').hidden=!ty;$('sh').textContent=x?x[0]:'ماذا تريد أن تضيف؟';$('sm').hidden=!!ty;$('er').textContent='';fs=[];$('ph').value='';$('pvs').innerHTML='';if(!x)return;$('sent').hidden=true;
+ $('nl1').hidden=$('st1').hidden=ty!=='person';$('phl').hidden=ty==='info';$('phl').style.order=ty==='news'?4:3;$('ph').multiple=al;$('tl').innerHTML=esc(x[1])+(al||ty==='person'?' <small>(اختياري)</small>':'');$('tx').placeholder=x[2];$('ut').textContent=x[3];$('uh').textContent=x[4];$('sn').value||=mem('akeela-n');$('sp').value||=mem('akeela-p')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#share"]');if(!a)return;pick(a.dataset.add||'');$('sent').hidden=true;if(location.hash==='#share')scrollTo(0,0)});
+$('bk').addEventListener('click',()=>{pick('');scrollTo(0,0)});
+$('ph').addEventListener('change',()=>{fs=[...$('ph').files].slice(0,10);$('pvs').innerHTML='';fs.forEach(f=>{const i=new Image;i.alt='';i.src=URL.createObjectURL(f);$('pvs').append(i)});if(fs.length)$('ut').textContent=fs.length>1?'اخترت '+fs.length+' صور. اضغط لتغييرها':'اخترت صورة. اضغط لتغييرها';$('er').textContent=$('ph').files.length>10?'يمكن إرسال 10 صور في المرة الواحدة. أرسل الباقي بعدها.':''});
+const photo=(f,mx)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{URL.revokeObjectURL(u);let m=mx,q=.82,s;for(;;){const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);s=c.toDataURL('image/jpeg',q);if(s.length<390000||m<300)break;if(q>.6)q-=.1;else m*=.8}ok(s)};i.onerror=no;i.src=u});
+// يبحث عن الأب من الاسم الكامل: يقترحه فقط إذا طابق شخصًا واحدًا في الشجرة
+const father=full=>{const w=norm(full).replace(/\s+/g,' ').replace(/ (بن|ابن) /g,' ').replace(/ عكيله$/,'').split(' ');const o=full.trim().split(/\s+/);const S=D.people.filter(p=>!p.only).map(p=>[p,(norm(line(p).join(' ')).replace(/الشيخ |الحاج | عكيله/g,'')+' ').replace(/\s+/g,' ')]);
+ for(const k of /^(عبد|ابو|محمد كامل)$/.test(w[0])?[2,1]:[1,2]){const rest=w.slice(k);if(rest.length<2)continue;const m=S.filter(([,s])=>s.startsWith(rest.join(' ')+' '));if(m.length===1)return{name:o.slice(0,k).join(' '),parent:m[0][0].id}}return null};
+$('f').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).value.trim(),bad=(m,i)=>{$('er').textContent=m;if(i)$(i).focus()},al=ty==='photo'||ty==='doc';
+ if(ty==='person'&&!v('pn'))return bad('اكتب الاسم أولًا.','pn');if(ty==='news'&&!v('tx'))return bad('اكتب الخبر أولًا.','tx');if(ty==='info'&&!v('tx'))return bad('اكتب المعلومة أولًا.','tx');if(al&&!fs.length)return bad('اختر الصورة أولًا.','ph');
+ if(!v('sn'))return bad('اكتب اسمك ليعرف المشرف من أرسل.','sn');bad('');mem('akeela-n',v('sn'));mem('akeela-p',v('sp'));
+ const base={t:ty,text:v('tx'),by:v('sn'),tel:v('sp')};
+ if(ty==='person'){const n=v('pn'),h=father(n);Object.assign(base,{name:h?h.name:n,full:n,parent:h?h.parent:'',st:document.querySelector('[name=ps]:checked').value,year:''})}
+ if(ty==='news'){const l=base.text.split('\n')[0];Object.assign(base,{title:l.length>70?l.slice(0,l.lastIndexOf(' ',70)>20?l.lastIndexOf(' ',70):70)+'…':l,kind:/زواج|زفاف|عرس|خطوب|عقد قران/.test(base.text)?'زواج':/مولود|رُ?زق/.test(base.text)?'مولود':/نجاح|تخر|شهادة|إجازة/.test(base.text)?'نجاح وتخرّج':/عزاء|وفاة|توفي|رحمة الله/.test(base.text)?'عزاء':'خبر عام',date:''})}
+ const bt=e.target.querySelector('button.main'),n=al?fs.length:1;bt.disabled=true;let ok=true,done=0;const end=()=>{bt.disabled=false;bt.textContent='أرسل'};
+ for(let i=0;i<n;i++){bt.textContent=n>1?`جارٍ إرسال ${i+1} من ${n}…`:'جارٍ الإرسال…';const q={id:uid(),...base};
+  if(fs[i])try{q.img=await photo(fs[i],al?1500:1000)}catch{end();fs=fs.slice(done);return bad((done?'أُرسل '+done+' منها. ':'')+'تعذّر فتح الصورة. جرّب صورة أخرى.')}
+  if(LIVE){try{B??=await import('./db.js');await B.send(q);if(isAdmin){D.pending.push(q);draw()}}catch{end();fs=fs.slice(done);return bad((done?'أُرسل '+done+' منها. اضغط أرسل لإكمال الباقي. ':'')+'تعذّر الإرسال. تأكد من الإنترنت ثم أعد المحاولة، وما كتبته باقٍ كما هو.')}}else{D.pending.push(q);ok=await save()}done++}
+ end();e.target.reset();pick('');$('sent').hidden=false;$('sent').textContent=ok?'شكرًا لك، وصلت مشاركتك. ستظهر في الموقع بعد مراجعة المشرف. وإذا عندك شيء آخر فاختره من هنا.':'أُضيفت مؤقتًا، لكن جهازك لم يسمح بحفظها.';scrollTo(0,0)});
 
 const sure=b=>{if(b.dataset.y)return true;b.dataset.y=1;b.textContent='اضغط ثانية للتأكيد';return false};
 $('v-admin').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,Q=b.closest('[data-q]'),r=b.closest('[data-r]'),w=b.closest('[data-w]');
  if(Q){const q=D.pending.find(x=>x.id===Q.dataset.q);if(a==='no'&&!sure(b))return;
   if(a==='yes'){Q.querySelectorAll('[data-k]').forEach(i=>q[i.dataset.k]=i.value.trim());
    if(q.t==='person'){D.people.push({id:q.id,name:q.name,parent:q.parent==='root'?'':q.parent,st:q.st,year:q.year,text:q.text,img:q.img||'',loose:!q.parent});open.add(q.parent==='root'||!q.parent?q.id:q.parent)}
-   if(q.t==='news')D.news.push({id:q.id,kind:q.kind,title:q.title,date:q.date,text:q.text,img:q.img||''});if(q.t==='info')D.about=(D.about?D.about+'\n\n':'')+q.text}
+   if(q.t==='news')D.news.push({id:q.id,kind:q.kind,title:q.title,date:q.date,text:q.text,img:q.img||''});if(q.t==='photo'||q.t==='doc')D.news.push({id:q.id,kind:q.t==='doc'?ALB[1]:ALB[0],title:'',date:'',text:q.text,by:q.by,img:q.img||''});if(q.t==='info')D.about=(D.about?D.about+'\n\n':'')+q.text}
   D.pending=D.pending.filter(x=>x!==q);if(a==='no'){draw();if(LIVE)B.unpend(q.id).catch(()=>say('تعذّر الحذف. أعد المحاولة.'));else save()}else save().then(ok=>{if(ok&&LIVE)B.unpend(q.id).catch(()=>{});else if(LIVE){D.pending.push(q);draw()}})}
  if(w&&sure(b)){D.news=D.news.filter(n=>n.id!==w.dataset.w);save()}
  if(r){const p=by(r.dataset.r);if(a==='del'){if(kids(p.id).length){r.querySelector('span').textContent=p.name+': احذف أبناءه أولًا أو عدّل اسمه';return}if(sure(b)){D.people=D.people.filter(x=>x!==p);save()}}
@@ -605,7 +637,7 @@ if(LIVE){$('pvw').hidden=true;$('panel').hidden=true;$('gate').hidden=false;
  $('gin').addEventListener('click',()=>{if(!B)return adm();B.login().catch(e=>say(e?.code==='auth/popup-blocked'?'المتصفح منع نافذة الدخول. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.':'لم يكتمل الدخول. أعد المحاولة.'))});
  $('gout').addEventListener('click',()=>B.logout());
  (async()=>{try{B??=await import('./db.js');const d=await B.load();if(d){const p=D.pending;D={...d,pending:p};migrate();draw()}}catch{}})()}
-draw();kind();route()
+draw();pick('');route()
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
