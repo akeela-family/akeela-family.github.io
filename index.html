@@ -393,6 +393,11 @@ form{display:grid;gap:16px;margin-top:20px}.two{display:grid;grid-template-colum
  <div id="panel"><div class="acts" id="gob" hidden><button id="gout">تسجيل الخروج</button></div>
  <h3>بانتظار اعتمادك</h3><div id="qs"></div>
  <h3>رابط لتعبئة الشجرة</h3><p>أرسله لمن تثق به من العائلة، فيضيف أسماء فرعه بسهولة. وما يضيفه يصلك هنا لتعتمده بضغطة واحدة.</p><div class="acts" style="margin-top:10px"><a class="btn main" href="#fill">اختر الفرع وأرسل رابطه</a></div><h3>أضِف مباشرة</h3><p class="mut">من صفحة <a href="#share" style="color:var(--olive)">أضِف</a>، ثم اعتمده من هنا.</p>
+<style>.pv{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}.pv>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px}.pv input,.pv select{margin:0;min-width:0;width:100%}</style>
+ <h3>قائمتي الخاصة</h3><p class="mut">محفوظة في مكان لا يقرؤه إلا حسابك، ولا تظهر لزوار الموقع.</p>
+ <div id="pv0"><p style="margin-top:8px">لم تُضف القائمة بعد. اختر ملفها من جهازك.</p><label style="display:block;margin-top:8px">ملف القائمة<input id="pvf" type="file" accept=".txt,text/plain" style="margin-top:6px"></label></div>
+ <details id="pv1" hidden style="margin-top:8px"><summary id="pvt" style="cursor:pointer;color:var(--olive);font-weight:600;padding-block:8px"></summary><div class="two"><label>ابحث<input id="pvq" type="search" autocomplete="off" placeholder="اسم أو سنة"></label><label>اعرض<select id="pvz"><option value="">الكل</option><option value="0">لم تؤكَّد بعد</option><option value="1">أكّدها أهلها</option><option value="2">فيها خطأ</option><option value="w">تنتظر الوصل</option></select></label></div><div id="pvl" style="margin-top:10px"></div><div class="acts" style="margin-top:14px"><button id="pvd" type="button">احذف القائمة</button></div></details>
+ <div id="pvb" class="acts" hidden style="position:sticky;bottom:84px;background:#fff;padding:10px 0;z-index:3"><button id="pvk" type="button" class="ok">احفظ القائمة</button></div><p id="pvm" role="status" style="font-weight:500"></p>
  <h3>نبذة العائلة</h3><p class="mut">السطر الذي يبدأ بعلامة ## يظهر عنوانًا.</p><textarea id="ae" rows="7" aria-label="نبذة العائلة" style="margin-top:10px"></textarea><div class="acts" style="margin-top:10px"><button id="as" class="ok">احفظ النبذة</button><span id="am" role="status"></span></div>
  <h3>الأسماء</h3><div id="pls"></div><h3>الأخبار</h3><div id="nls"></div></div></div></section>
 </main>
@@ -559,10 +564,22 @@ const add=(name,parent,o)=>{const id='c'+(++c),e=P.find(p=>p.id===id||(parent?p.
 for(const [i,f,s] of NEWA){const p=g(i);if(!p){c+=9;continue}if(p.only&&!p.parent){p.only=0;p.loose=true;p.wait=1}const q=f?add(f,i):i;s.split('،').forEach(n=>add(n,q))}
 for(const [f,s] of NEWW){const q=add(f+' عكيلة','',{wait:1});s.split('،').forEach(n=>add(n,q));if(f==='محمود حسن'){const m=g('w23');if(m&&!m.parent)Object.assign(m,{name:'ماهر',parent:q,only:0})}}
 D.v=80}
+if(D.v<81){const P=D.people;for(const [f,s] of [['نمر شاكر','خميس،مهدي،نظير'],['كامل نبيه','محمد،كمال،أحمد']]){const a=f.split(' ')[0],L=s.split('،').map(n=>P.find(p=>!p.parent&&p.wait&&p.name===n+' '+a+' عكيلة')).filter(Boolean);if(!L.length)continue;let q=P.find(p=>!p.parent&&!p.only&&p.name===f+' عكيلة');if(!q){q={id:'d-'+(a==='نمر'?1:2),name:f+' عكيلة',parent:'',st:'',text:'',src:ME,loose:true};P.push(q)}for(const x of L){x.name=x.name.split(' ')[0];x.parent=q.id;x.loose=false;delete x.wait}}D.v=81}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
 const say=t=>{$('am2').textContent=t};
+// القائمة الخاصة: تُحفظ مع الإضافات المنتظرة، وهي مجموعة لا يقرؤها ولا يحذف منها إلا المشرف
+let pvDocs=[],PV=[],pvDirty=false;const pvS=['موجود من قبل','أُضيف تحت أبيه','أُضيف تحت جدّه','ينتظر الوصل'],pvC=['لم يؤكَّد بعد','أكّده أهله','فيه خطأ'];
+const pvLoad=()=>{const s=new Set();PV=pvDocs.slice().sort((a,b)=>(a.n||0)-(b.n||0)).flatMap(d=>Array.isArray(d.rows)?d.rows:[]).filter(x=>Array.isArray(x)&&x[0]&&!s.has(x.slice(0,4).join())&&s.add(x.slice(0,4).join()));pvDirty=false;pvDraw()};
+const pvDraw=()=>{const q=norm($('pvq').value).split(/\s+/).filter(Boolean),w=$('pvz').value;$('pv0').hidden=!!PV.length;$('pv1').hidden=!PV.length;$('pvb').hidden=!pvDirty;$('pvt').textContent='الأسماء ('+PV.length+')، أكّد أهلها '+PV.filter(x=>+x[5]===1).length;
+ const L=PV.map((x,i)=>[x,i]).filter(([x])=>(w===''||(w==='w'?+x[4]===3:+(x[5]||0)===+w))&&q.every(k=>norm(x.slice(0,4).join(' ')).includes(k)));
+ $('pvl').innerHTML=L.map(([x,i])=>`<div class="pv"><p style="margin:0"><b>${esc(x[0])} بن ${esc(x[1])} بن ${esc(x[2])}</b><br><span class="mut">مواليد ${esc(x[3])}، ${pvS[+x[4]]||''}</span></p><div><select data-i="${i}" aria-label="حالة التأكيد">${pvC.map((c,k)=>`<option value="${k}"${k===+(x[5]||0)?' selected':''}>${c}</option>`).join('')}</select><input data-i="${i}" maxlength="120" value="${esc(x[6]||'')}" placeholder="ملاحظة" aria-label="ملاحظة"></div></div>`).join('')||'<p class="mut">لا يوجد اسم مطابق.</p>'};
+const pvSave=async()=>{const m=$('pvm'),b=$('pvk');b.disabled=true;m.textContent='جارٍ الحفظ…';const old=pvDocs,k=Date.now().toString(36),mk=[];let c=[];for(const x of PV){if(c.length&&JSON.stringify([...c,x]).length>6500){mk.push(c);c=[]}c.push(x)}if(c.length)mk.push(c);
+ const nd=mk.map((rows,n)=>({id:'priv'+k+n,t:'priv',n,rows}));let done=[];
+ try{if(LIVE)for(const d of nd){await B.send(d);done.push(d)}pvDocs=nd;pvDirty=false;$('pvb').hidden=true;m.textContent=PV.length?'حُفظت القائمة.':'حُذفت القائمة.'}
+ catch{for(const d of done)try{await B.unpend(d.id)}catch{}b.disabled=false;m.textContent='تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.';return false}
+ if(LIVE)for(const d of old)try{await B.unpend(d.id)}catch{}b.disabled=false;return true};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const by=id=>D.people.find(p=>p.id===id),kids=id=>D.people.filter(p=>p.parent===id);
 const REG={m4:1840,m6:1853,m7:1854,h1:1865,h2:1870,h6:1868,h5:1873,h4:1875,h7:1876,h8:1884,h9:1886,h10:1889,h11:1867,h12:1869,h13:1874,h14:1891,h15:1891,h16:1895,h17:1899,h18:1894};
@@ -730,7 +747,7 @@ $('as').addEventListener('click',()=>{D.about=$('ae').value.trim();save().then(o
 if(LIVE){$('pvw').hidden=true;$('panel').hidden=true;$('gate').hidden=false;
  const set=async u=>{isAdmin=!!u?.admin;$('panel').hidden=!isAdmin;$('gob').hidden=!isAdmin;$('gate').hidden=isAdmin;
   if(u&&!u.admin)say('هذا الحساب ليس حساب المشرف.');else say('');
-  if(isAdmin)try{D.pending=await B.pending();draw()}catch{say('تعذّر جلب الإضافات. حدّث الصفحة.')}};
+  if(isAdmin)try{const l=await B.pending();D.pending=l.filter(x=>x.t!=='priv');pvDocs=l.filter(x=>x.t==='priv');pvLoad();draw()}catch{say('تعذّر جلب الإضافات. حدّث الصفحة.')}else{pvDocs=[];pvLoad()}};
  let on=false;const adm=async()=>{B??=await import('./db.js');if(!on){on=true;B.watch(set)}};
  addEventListener('hashchange',()=>{if(location.hash==='#admin')adm()});if(location.hash==='#admin')adm();
  $('gin').addEventListener('click',()=>{if(!B)return adm();B.login().catch(e=>say(e?.code==='auth/popup-blocked'?'المتصفح منع نافذة الدخول. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.':'لم يكتمل الدخول. أعد المحاولة.'))});
@@ -763,6 +780,10 @@ $('fq').addEventListener('input',e=>{const v=e.target.value.trim(),q=tok(v).n.jo
  $('fr').innerHTML=h.length?'<b>هل أنت واحد من هؤلاء؟ اضغط على اسمك.</b>'+h.map(p=>`<button type="button" data-i="${esc(p.id)}">${esc(nas(p))}</button>`).join(''):'';$('fgb').hidden=!n.length;$('fgb').textContent=(h.length?'لست منهم، ':'')+'ابدأ شجرتي الصغيرة'});
 $('fr').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){$('fsent').hidden=true;location.hash='fill='+encodeURIComponent(b.dataset.i)}});
 $('fup').addEventListener('click',()=>location.hash='fill='+encodeURIComponent(by(fid).parent));
+$('pvf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const R=(await f.text()).replace(/^\uFEFF/,'').split(/\r?\n/).map(l=>l.split('|').map(s=>s.trim())).filter(x=>x.length===5&&/^\d{4}$/.test(x[3])&&/^[0-3]$/.test(x[4]));if(!R.length){$('pvm').textContent='هذا ليس ملف القائمة. اختر الملف النصي الذي وصلك.';return}PV=R.map(x=>[x[0],x[1],x[2],x[3],+x[4],0,'']);pvDraw();if(!await pvSave()){PV=[];pvDraw()}});
+$('pvq').addEventListener('input',pvDraw);$('pvz').addEventListener('change',pvDraw);$('pvk').addEventListener('click',pvSave);
+$('pvl').addEventListener('input',e=>{const x=PV[e.target.dataset.i];if(!x)return;if(e.target.tagName==='SELECT')x[5]=+e.target.value;else x[6]=e.target.value;pvDirty=true;$('pvb').hidden=false;$('pvm').textContent=''});
+{let a=false;$('pvd').addEventListener('click',async()=>{if(!a){a=true;$('pvd').textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{a=false;$('pvd').textContent='احذف القائمة'},4000);return}a=false;$('pvd').textContent='احذف القائمة';const o=PV;PV=[];if(await pvSave())pvDraw();else PV=o})}
 $('fgb').addEventListener('click',()=>{const n=nm($('fq').value);if(!n.length)return $('fq').focus();const a=n.map(name=>({id:uid(),name,parent:'',st:''}));a.forEach((x,i)=>x.parent=a[i+1]?.id||'');fnew.push(...a);keep();$('fq').value='';$('fr').innerHTML='';$('fgb').hidden=true;$('fsent').hidden=true;location.hash='fill='+a[0].id});
 $('fk').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.e)fjoin(fnew.find(x=>x.id===d.x),by(d.e));else{flink().forEach(x=>fno.add(x.x.id+x.p.id));fill()}});
 $('fch').addEventListener('click',()=>{$('fgd').open=true;$('fq').value='';$('fr').innerHTML='';$('fgb').hidden=true;location.hash='fill'});
