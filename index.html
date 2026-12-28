@@ -682,6 +682,14 @@ tx('h13','وُلد سنة 1291هـ (1874م)، وكان صاحب دكان.'+OK);t
 if(g('q-8'))for(const [i,n] of [['d-2','كامل'],['d-3','يعقوب'],['f-6','حسن']]){const p=g(i);if(p&&!p.parent){Object.assign(p,{name:n,parent:'q-8',loose:false});tx(i,'مرجّح: أبوه نبيه بن محمد صالح بن سليم.')}}
 const m=g('f-2');if(m&&!m.parent&&!g('q-12')){P.push({id:'q-12',name:'سعيد عكيلة',parent:'',st:'',text:'والد محمد مسعود، من يافا.',src:'أنس حسام عكيلة',loose:true,tag:'والد محمد مسعود، من يافا'});Object.assign(m,{name:'محمد مسعود',parent:'q-12',loose:false});add('q-13','سعيد','f-2','','أنس حسام عكيلة')}
 D.v=94}
+// دفعة ثانية من أسماء الأبناء والأحفاد
+if(D.v<95){const P=D.people,g=i=>P.find(p=>p.id===i),z=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s/g,''),S='أنس حسام عكيلة',
+add=(id,name,f)=>{if(g(f)&&!g(id)&&!P.some(p=>p.parent===f&&z(p.name)===z(name)))P.push({id,name,parent:f,st:'',text:'',src:S,loose:false})};let c=0;
+for(const [f,l] of [['c102','عبد الله'],['c106','أحمد'],['c31','محمد'],['f-146','أسامة'],['w25','محمد'],['e-39','محمد'],['c133','عبد الله'],['l-27','عماد،إياد']])l.split('،').forEach(n=>add('kb-'+(++c),n,f));
+const l=g('f-173');if(l&&!g('kb-d')){let r=g(l.parent);if(!r){r={id:'kb-r',name:'عبد الرحمن',parent:'',st:'',text:'',src:S,loose:false};P.push(r);Object.assign(l,{name:'لؤي',parent:'kb-r',loose:false});delete l.wait;delete l.only}
+if(!r.parent){P.push({id:'kb-d',name:'داود عكيلة',parent:'',st:'',text:'جدّ لؤي ووائل وعلي. ولم نعرف بعد إلى أي فرع يعود.',src:S,loose:true,tag:'والد عبد الرحمن'});Object.assign(r,{name:'عبد الرحمن',parent:'kb-d',loose:false});delete r.wait;delete r.only}
+add('kb-'+(++c),'وائل',r.id);add('kb-'+(++c),'علي',r.id)}
+D.v=95}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
