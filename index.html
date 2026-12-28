@@ -676,7 +676,7 @@ function lay(root){const V=(p,o)=>{const k=kids(p.id);o=o||p.id===br;const s=k.l
  const vh=n=>n.vh??=(n.p.img?67:45)+(n.k.length?n.k.reduce((a,c)=>a+vh(c),7):0),vw=n=>n.vw??=Math.max(w2(n),...n.k.map(c=>32+vw(c)));
  // تقسيم الأبناء على أعمدة متقاربة الطول مع حفظ ترتيبهم
  const cut=(k,m)=>{let lo=Math.max(...k.map(vh)),hi=k.reduce((a,c)=>a+vh(c),0);const go=x=>{const r=[[]];let s=0;for(const c of k){if(s&&s+vh(c)>x){r.push([]);s=0}r.at(-1).push(c);s+=vh(c)}return r};while(hi-lo>1){const x=(lo+hi)/2;go(x).length<=m?hi=x:lo=x}return go(hi)};
- const top=n=>n.p.img?96:58,must=n=>n===T||n.p.id==='m1';
+ const top=n=>n.p.img?96:58,must=n=>n===T||n.p.id==='mk'||n.p.id==='m1';
  // لكل اسم خيارات (عرض، ارتفاع): أبناؤه صفًّا أفقيًا، أو أعمدة رأسية. ثم يُختار الأقصر الذي يتسع له عرض الشاشة
  const O=n=>{const t0=top(n);if(!n.k.length)return [{w:w1(n),h:t0}];const a=[],K=n.k.map(O),hs=new Set(K.flat().map(o=>o.h));
   for(const h of hs){const k=K.map(o=>o.filter(x=>x.h<=h).sort((a,b)=>a.w-b.w)[0]);if(k.every(Boolean))a.push({w:Math.max(w1(n),k.reduce((s,x)=>s+x.w,0)),h:t0+Math.max(...k.map(x=>x.h)),row:k})}
