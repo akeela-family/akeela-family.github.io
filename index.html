@@ -692,6 +692,13 @@ add('kb-'+(++c),'وائل',r.id);add('kb-'+(++c),'علي',r.id)}
 D.v=95}
 if(D.v<96){const p=D.people.find(p=>p.id==='f-2');if(p){if(!p.img)p.img='masoud.jpg';if(!(p.text||'').includes('أبو سعيد'))p.text=('أبو سعيد، من يافا. '+(p.text||'')).trim()}
 D.v=96}
+// أبناء إبراهيم مطيع وإبراهيم كامل، وفرع درويش
+if(D.v<97){const P=D.people,g=i=>P.find(p=>p.id===i),z=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s/g,''),S='أنس حسام عكيلة',
+add=(id,name,f,text='')=>{const o=P.find(p=>p.parent===f&&z(p.name)===z(name));if(o)return o.id;if(g(f)&&!g(id))P.push({id,name,parent:f,st:'',text,src:S,loose:false});return id};
+add('kc-1','يوسف','e-39');const m=add('kc-2','مطيع','j14'),h=add('kc-3','محمد','j14');add('kc-4','أحمد','j14');add('kc-5','محمد',m);add('kc-6','إبراهيم',m);add('kc-7','إبراهيم',h,'مرجّح: اسمه إبراهيم بن محمد بن إبراهيم.');
+const x=g('l-66'),y=g('f-50');if(x&&!x.parent&&!g('kc-d')){P.push({id:'kc-d',name:'درويش عكيلة',parent:'',st:'',text:'',src:S,loose:true,tag:'جدّ حسن إبراهيم'});add('kc-i','إبراهيم','kc-d');
+const mv=(p,name,f,t)=>{Object.assign(p,{name,parent:f,loose:false,text:((p.text||'')+' '+t).trim()});delete p.wait;delete p.only};mv(x,'حسن','kc-i','ابن إبراهيم بن درويش. مرجّح.');if(y&&!y.parent)mv(y,'محمد','l-66','مرجّح: أبناؤه درويش وإبراهيم وحسن، على أسماء آبائه.')}
+D.v=97}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
