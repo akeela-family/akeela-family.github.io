@@ -730,6 +730,9 @@ D.v=102}
 if(D.v<103){const P=D.people,g=i=>P.find(p=>p.id===i),k=g('a8'),b=g('a23');
 if(k&&b&&!k.parent&&!b.parent){if(!g('ke-1'))P.push({id:'ke-1',name:'محمد عكيلة',parent:'',st:'',text:'والد الحاج خضر والحاج بسام.',src:'أنس حسام عكيلة',loose:true,wait:1});for(const [p,n,t] of [[k,'الحاج خضر','أخوه الحاج بسام.'],[b,'الحاج بسام','أخوه الحاج خضر.']]){Object.assign(p,{name:n,parent:'ke-1',loose:false});delete p.wait;delete p.only;p.text=((p.text||'')+' '+t).trim()}}
 D.v=103}
+// 30/12: ستة ناقصون من كشف الأسماء
+if(D.v<104){const P=D.people,g=i=>P.find(p=>p.id===i);for(const [id,name,f] of [['kf-1','خليل','c22'],['kf-2','علي','f-76'],['kf-3','فهمي','f-73'],['kf-4','علي','c99'],['kf-5','محمد','l-21'],['kf-6','أحمد','f-54']])if(g(f)&&!g(id)&&!P.some(p=>p.parent===f&&p.name===name))P.push({id,name,parent:f,st:'',text:'',src:'أنس حسام عكيلة',loose:false});
+D.v=104}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
