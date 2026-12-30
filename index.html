@@ -718,6 +718,13 @@ if(g('h2')&&!g('q-175')&&!P.some(p=>p.parent==='h2'&&p.name==='نمر'))P.push({
 {const k=g('mk'),m=g('m1');if(k){for(const p of D.people)if(p.parent==='mk')p.parent='m0';D.people=D.people.filter(p=>p!==k)}if(m&&m.parent==='mk')m.parent='m0'}
 {const a=g('t4'),b=g('h15');if(a&&b){if(!b.img&&a.img){b.img=a.img;if(a.imgId)b.imgId=a.imgId}b.al=[...(b.al||[]),'t4'];D.people=D.people.filter(p=>p!==a)}}
 D.v=101}
+// أجوبة العائلة، 30 كانون الأول (ديسمبر) 2026م
+if(D.v<102){const P=D.people,g=i=>P.find(p=>p.id===i),S='أنس حسام عكيلة',add=(id,name,f,o={})=>{if(!g(id)&&(!f||g(f)))P.push({id,name,parent:f,st:'',text:'',src:S,loose:!f,...o})},mv=(i,name,f)=>{const p=g(i);if(p&&!p.parent&&g(f)){Object.assign(p,{name,parent:f,loose:false});delete p.wait;delete p.only}};
+const a=g('d-4');if(a)a.text='أبوه الحاج حامد بن سليم. أكّدته العائلة.';
+mv('q-165','مرهف','t11');
+mv('a11','الحاج مطيع','h4');const mt=g('a11');if(mt&&mt.parent==='h4')mt.text=((mt.text||'')+' أخواه رمزي ونادي. ورمزي بن إبراهيم بن سلمان مذكور في سجل عثماني.').trim();add('kd-6','نافذ','a11');mv('e-1','رمزي','h4');const rz=g('e-1');if(rz&&rz.parent==='h4')rz.text=((rz.text||'')+' أخو الحاج مطيع ونادي.').trim();add('kd-2','نادي','h4',{text:'أخو الحاج مطيع ورمزي.'});add('kd-3','إياد','kd-2');mv('q-168','توفيق','kd-2');add('kd-4','أحمد','kd-2');
+mv('a12','الحاج عيسى','i2');mv('l-1','رباح','i2');add('kd-5','يوسف','i2');
+D.v=102}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
