@@ -733,6 +733,10 @@ D.v=103}
 // 30/12: ستة ناقصون من كشف الأسماء
 if(D.v<104){const P=D.people,g=i=>P.find(p=>p.id===i);for(const [id,name,f] of [['kf-1','خليل','c22'],['kf-2','علي','f-76'],['kf-3','فهمي','f-73'],['kf-4','علي','c99'],['kf-5','محمد','l-21'],['kf-6','أحمد','f-54']])if(g(f)&&!g(id)&&!P.some(p=>p.parent===f&&p.name===name))P.push({id,name,parent:f,st:'',text:'',src:'أنس حسام عكيلة',loose:false});
 D.v=104}
+// 31/12: أكّدت العائلة أن والد خضر وبسام هو محمد بن عرفات
+if(D.v<105){const P=D.people,g=i=>P.find(p=>p.id===i),m=g('q-11'),T=(p,x)=>{if(p&&!(p.text||'').includes(x))p.text=((p.text||'')+' '+x).trim()};
+if(m&&g('ke-1')){for(const p of P)if(p.parent==='ke-1')p.parent='q-11';D.people=P.filter(p=>p.id!=='ke-1');T(m,'والد الحاج خضر والحاج بسام، أكّدته العائلة.')}
+D.v=105}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
