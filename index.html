@@ -742,6 +742,9 @@ if(D.v<106){const g=i=>D.people.find(p=>p.id===i),a=g('q-10'),o=g('h3');
 if(a)a.text=(a.text||'').replace('أخو عمر، وكان مزارعًا. مرجّح، من سجل عثماني.','أخو عمر، أكّدته العائلة، ويوافقه سجل عثماني. وكان مزارعًا.');
 if(o&&!(o.text||'').includes('أخوه عرفات'))o.text=((o.text||'')+' أخوه عرفات، أكّدته العائلة.').trim();
 D.v=106}
+// 31/12: تاريخ وفاة الحاج تيسير، من منشور ابنه في الذكرى الثانية
+if(D.v<107){const p=D.people.find(p=>p.id==='j17');if(p&&!(p.text||'').includes('2024'))p.text=(p.text||'').includes('توفي في مدينة غزة.')?p.text.replace('توفي في مدينة غزة.','توفي في مدينة غزة مساء الثلاثاء 31 كانون الأول (ديسمبر) 2024م.'):((p.text||'')+' توفي مساء الثلاثاء 31 كانون الأول (ديسمبر) 2024م.').trim();
+D.v=107}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
