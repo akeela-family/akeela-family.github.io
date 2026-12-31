@@ -737,6 +737,11 @@ D.v=104}
 if(D.v<105){const P=D.people,g=i=>P.find(p=>p.id===i),m=g('q-11'),T=(p,x)=>{if(p&&!(p.text||'').includes(x))p.text=((p.text||'')+' '+x).trim()};
 if(m&&g('ke-1')){for(const p of P)if(p.parent==='ke-1')p.parent='q-11';D.people=P.filter(p=>p.id!=='ke-1');T(m,'والد الحاج خضر والحاج بسام، أكّدته العائلة.')}
 D.v=105}
+// 31/12: أكّدت العائلة أن عرفات أخو عمر
+if(D.v<106){const g=i=>D.people.find(p=>p.id===i),a=g('q-10'),o=g('h3');
+if(a)a.text=(a.text||'').replace('أخو عمر، وكان مزارعًا. مرجّح، من سجل عثماني.','أخو عمر، أكّدته العائلة، ويوافقه سجل عثماني. وكان مزارعًا.');
+if(o&&!(o.text||'').includes('أخوه عرفات'))o.text=((o.text||'')+' أخوه عرفات، أكّدته العائلة.').trim();
+D.v=106}
 };
 if(!D||!D.people)D=seed();migrate();
 const save=()=>{draw();if(LIVE){if(!isAdmin)return Promise.resolve(false);return B.save(D).then(()=>true,()=>{say('تعذّر الحفظ. تأكد من الإنترنت ثم أعد المحاولة.');return false})}let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}return Promise.resolve(ok)};
